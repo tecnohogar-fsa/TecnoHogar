@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tecno Hogar — Préstamos y Beneficios</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --primary: #0f3d7c;
+      --primary-dark: #092752;
+      --accent: #0ea5e9;
+      --accent-soft: #e0f2fe;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 4px 18px rgba(9, 39, 82, 0.18);
+    }
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.2rem; letter-spacing: 0.3px; }
+    .brand-badge {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .nav-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 15px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: 0.18s ease;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(0.95); }
+    .btn-outline { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
+    .btn-outline:hover { background: rgba(255,255,255,0.2); }
+    .btn-dark { background: var(--primary); color: #fff; }
+    .btn-dark:hover { background: var(--primary-dark); }
+    .btn-ghost { background: #eef2f7; color: var(--text); }
+    .btn-ghost:hover { background: #e2e8f0; }
+    .btn-sm { padding: 6px 10px; font-size: 0.8rem; border-radius: 8px; }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 24px 18px 60px; }
+
+    .ref-banner {
+      background: var(--accent-soft);
+      border: 1px solid #bae6fd;
+      color: #0c4a6e;
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hero {
+      background: linear-gradient(120deg, #092752 0%, #0f3d7c 60%, #0369a1 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 32px 24px;
+      margin-bottom: 28px;
+    }
+    .hero h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1.15; margin-bottom: 10px; }
+    .hero p { color: #e0f2fe; max-width: 680px; margin-bottom: 20px; font-size: 1rem; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    h2.section-title { font-size: 1.35rem; margin-bottom: 14px; color: var(--primary-dark); }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 28px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .card h3 { font-size: 1.1rem; color: var(--primary-dark); margin-bottom: 6px; }
+    .card p.desc { color: var(--muted); font-size: 0.92rem; margin-bottom: 14px; }
+    .tag {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .meta-list { list-style: none; font-size: 0.88rem; color: var(--text); margin-bottom: 16px; }
+    .meta-list li { padding: 4px 0; border-bottom: 1px dashed #e2e8f0; }
+    .meta-list li:last-child { border-bottom: none; }
+
+    .panel-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      margin-top: 24px;
+      display: none;
+    }
+    .panel-box.active { display: block; }
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .role-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stat {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .stat .num { font-size: 1.5rem; font-weight: 800; color: var(--primary); }
+    .stat .lbl { font-size: 0.8rem; color: var(--muted); }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 0.92rem;
+      background: #fff;
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 10px 10px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+    th { background: #f8fafc; color: var(--muted); font-size: 0.78rem; text-transform: uppercase; }
+
+    .status-badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .st-pendiente { background: var(--warning-bg); color: var(--warning); }
+    .st-aprobado { background: var(--success-bg); color: var(--success); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 420px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 22px 18px;
+      background: #0f172a;
+      color: #cbd5e1;
+      text-align: center;
+      font-size: 0.88rem;
+    }
+    footer strong { color: #fff; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">
+        <span>Tecno Hogar</span>
+        <span class="brand-badge">Préstamos y Beneficios</span>
+      </div>
+      <div class="nav-actions">
+        <a href="#planes" class="btn btn-outline btn-sm">Préstamos</a>
+        <a href="#beneficios" class="btn btn-outline btn-sm">Beneficios Mensuales</a>
+        <button id="btnOpenLogin" class="btn btn-primary btn-sm">Ingresar Equipo</button>
+        <button id="btnLogout" class="btn btn-outline btn-sm" style="display:none;">Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="refBanner" class="ref-banner">
+      <span id="refBannerText"></span>
+      <button class="btn btn-ghost btn-sm" onclick="clearRef()">Ver línea general</button>
+    </div>
+
+    <section class="hero">
+      <span class="tag" style="background: rgba(255,255,255,0.16); color: #fff;">Atención ágil · Respuesta rápida</span>
+      <h1>Tu préstamo al alcance y beneficios exclusivos en Tecno Hogar</h1>
+      <p>Financiación pensada para tu hogar y tu proyecto, con planes claros y participación automática en campañas de beneficios y adjudicaciones para clientes activos.</p>
+      <div class="hero-cta">
+        <a id="heroWaBtn" href="#" target="_blank" class="btn btn-primary">Consultar préstamo por WhatsApp</a>
+        <a href="#planes" class="btn btn-outline">Ver planes disponibles</a>
+      </div>
+    </section>
+
+    <section id="planes">
+      <h2 class="section-title">Planes de Préstamos</h2>
+      <div class="grid-3">
+        <div class="card">
+          <span class="tag">Plan Inicial</span>
+          <h3>Préstamo Hogar Ágil</h3>
+          <p class="desc">Ideal para resolver gastos del mes o equipar tu casa con cuotas cómodas.</p>
+          <ul class="meta-list">
+            <li><strong>Modalidad:</strong> Cuotas fijas accesibles</li>
+            <li><strong>Requisitos:</strong> DNI y datos de contacto</li>
+            <li><strong>Gestión:</strong> Rápida y personalizada</li>
+          </ul>
+          <button class="btn btn-dark" style="width:100%;" onclick="consultarPlan('Préstamo Hogar Ágil')">Solicitar por WhatsApp</button>
+        </div>
+
+        <div class="card">
+          <span class="tag">Plan Intermedio</span>
+          <h3>Préstamo Impulso</h3>
+          <p class="desc">Mayor monto disponible para mejoras, compras importantes o proyectos.</p>
+          <ul class="meta-list">
+            <li><strong>Modalidad:</strong> Plazos flexibles a medida</li>
+            <li><strong>Requisitos:</strong> DNI y validación básica</li>
+            <li><strong>Acompañamiento:</strong> Asesor asignado</li>
+          </ul>
+          <button class="btn btn-dark" style="width:100%;" onclick="consultarPlan('Préstamo Impulso')">Solicitar por WhatsApp</button>
+        </div>
+
+        <div class="card">
+          <span class="tag">Plan Cliente Activo</span>
+          <h3>Renovación Tecno Hogar</h3>
+          <p class="desc">Condiciones preferenciales y acceso prioritario a campañas especiales de beneficios.</p>
+          <ul class="meta-list">
+            <li><strong>Modalidad:</strong> Cuotas adaptadas</li>
+            <li><strong>Beneficio extra:</strong> Participación en adjudicaciones y premios del mes</li>
+            <li><strong>Atención:</strong> Directa con el equipo</li>
+          </ul>
+          <button class="btn btn-dark" style="width:100%;" onclick="consultarPlan('Renovación Tecno Hogar')">Solicitar por WhatsApp</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="beneficios">
+      <h2 class="section-title">Beneficios y Adjudicaciones Especiales</h2>
+      <div class="grid-3">
+        <div class="card">
+          <span class="tag">Edición Mensual</span>
+          <h3 id="benefitTitle">Campaña de Beneficios Tecno Hogar</h3>
+          <p id="benefitDesc" class="desc">Cada mes habilitamos un beneficio especial o entrega de premio entre los clientes al día y consultas registradas.</p>
+          <p style="font-size:0.85rem; color:var(--primary); font-weight:700;">Estado actual: <span id="benefitStatus">Activa</span></p>
+        </div>
+        <div class="card">
+          <span class="tag">Cómo participar</span>
+          <h3>Sumate con tu operación</h3>
+          <p class="desc">Consultá por tu préstamo o pedí asesoramiento con tu representante de Tecno Hogar para quedar registrado en la campaña vigente.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Transparencia</span>
+          <h3>Registro centralizado</h3>
+          <p class="desc">Todas las postulaciones, clientes y estados se registran bajo administración central de Tecno Hogar.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="workerPanel" class="panel-box">
+      <div class="panel-header">
+        <div>
+          <span class="role-pill">Panel de Trabajador</span>
+          <h2 id="workerGreeting" style="margin-top:6px;"></h2>
+          <p style="font-size:0.85rem; color:var(--muted);">Cargá tus clientes para seguimiento de comisión y compartí tu enlace propio.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-ghost btn-sm" onclick="copyWorkerLink()">Copiar mi enlace</button>
+        </div>
+      </div>
+
+      <div class="stats-grid" id="workerStats"></div>
+
+      <h3 style="margin-bottom:10px; color:var(--primary-dark);">Cargar nuevo cliente</h3>
+      <form id="workerClientForm">
+        <div class="form-grid">
+          <div>
+            <label>Nombre y apellido del cliente *</label>
+            <input type="text" id="wcName" required placeholder="Ej. Carla Gómez" />
+          </div>
+          <div>
+            <label>Teléfono / WhatsApp *</label>
+            <input type="text" id="wcPhone" required placeholder="Ej. 3704123456" />
+          </div>
+          <div>
+            <label>DNI *</label>
+            <input type="text" id="wcDni" required placeholder="Ej. 35123456" />
+          </div>
+          <div>
+            <label>Plan / Préstamo de interés</label>
+            <select id="wcPlan">
+              <option>Préstamo Hogar Ágil</option>
+              <option>Préstamo Impulso</option>
+              <option>Renovación Tecno Hogar</option>
+            </select>
+          </div>
+          <div>
+            <label>Comisión estimada ($)</label>
+            <input type="number" id="wcCommission" value="15000" min="0" step="500" />
+          </div>
+          <div>
+            <label>Observaciones</label>
+            <input type="text" id="wcNotes" placeholder="Horario de contacto o detalle" />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-dark">Guardar cliente para comisión</button>
+      </form>
+
+      <h3 style="margin:22px 0 10px; color:var(--primary-dark);">Mis clientes cargados</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Cliente</th>
+              <th>Teléfono</th>
+              <th>DNI</th>
+              <th>Plan</th>
+              <th>Comisión</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="workerTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="managerPanel" class="panel-box">
+      <div class="panel-header">
+        <div>
+          <span class="role-pill" style="background:#fef3c7; color:#92400e;">Panel Extra — Encargado</span>
+          <h2 style="margin-top:6px;">Supervisión de Equipo y Beneficios</h2>
+          <p style="font-size:0.85rem; color:var(--muted);">Acceso intermedio: revisar cargas de los 4 trabajadores, actualizar estados operativos y editar la campaña de beneficios.</p>
+        </div>
+      </div>
+
+      <div class="stats-grid" id="managerStats"></div>
+
+      <div class="card" style="margin-bottom:20px; background:#f8fafc;">
+        <h3>Actualizar campaña de beneficios vigente</h3>
+        <div class="form-grid" style="margin-top:10px;">
+          <div>
+            <label>Título de campaña</label>
+            <input type="text" id="mgrBenefitTitle" />
+          </div>
+          <div>
+            <label>Estado</label>
+            <select id="mgrBenefitStatus">
+              <option value="Activa">Activa</option>
+              <option value="En evaluación">En evaluación</option>
+              <option value="Cerrada">Cerrada</option>
+            </select>
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <label>Descripción del beneficio</label>
+            <input type="text" id="mgrBenefitDesc" />
+          </div>
+        </div>
+        <button class="btn btn-dark btn-sm" onclick="saveBenefitFromManager()">Guardar campaña</button>
+      </div>
+
+      <h3 style="margin-bottom:10px; color:var(--primary-dark);">Clientes cargados por los 4 trabajadores</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Cliente</th>
+              <th>Trabajador</th>
+              <th>Plan</th>
+              <th>Comisión</th>
+              <th>Estado</th>
+              <th>Acción encargado</th>
+            </tr>
+          </thead>
+          <tbody id="managerTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="adminPanel" class="panel-box">
+      <div class="panel-header">
+        <div>
+          <span class="role-pill" style="background:#dbeafe; color:#1e40af;">Panel Principal — Administración Central</span>
+          <h2 style="margin-top:6px;">Control Total de Tecno Hogar</h2>
+          <p style="font-size:0.85rem; color:var(--muted);">Todos los datos, comisiones, WhatsApp por trabajador y accesos centralizados bajo tu cuenta.</p>
+        </div>
+      </div>
+
+      <div class="stats-grid" id="adminStats"></div>
+
+      <div class="card" style="margin-bottom:20px; background:#f8fafc;">
+        <h3>Configuración general y WhatsApp de los 4 trabajadores</h3>
+        <div class="form-grid" style="margin-top:10px;">
+          <div>
+            <label>WhatsApp General Tecno Hogar (con 549...)</label>
+            <input type="text" id="admGeneralWa" />
+          </div>
+          <div>
+            <label>WhatsApp Trabajador 1</label>
+            <input type="text" id="admWa_v1" />
+          </div>
+          <div>
+            <label>WhatsApp Trabajador 2</label>
+            <input type="text" id="admWa_v2" />
+          </div>
+          <div>
+            <label>WhatsApp Trabajador 3</label>
+            <input type="text" id="admWa_v3" />
+          </div>
+          <div>
+            <label>WhatsApp Trabajador 4</label>
+            <input type="text" id="admWa_v4" />
+          </div>
+        </div>
+        <button class="btn btn-dark btn-sm" onclick="saveAdminNumbers()">Guardar números de WhatsApp</button>
+      </div>
+
+      <h3 style="margin-bottom:10px; color:var(--primary-dark);">Base centralizada de clientes y comisiones</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Cliente</th>
+              <th>Teléfono</th>
+              <th>DNI</th>
+              <th>Trabajador</th>
+              <th>Plan</th>
+              <th>Comisión</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="adminTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="loginModal" class="modal-backdrop">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3>Ingresar al sistema</h3>
+        <button class="btn btn-ghost btn-sm" onclick="closeLogin()">✕</button>
+      </div>
+      <p style="font-size:0.84rem; color:var(--muted); margin-bottom:14px;">
+        Elegí un perfil de prueba o ingresá usuario y clave:
+      </p>
+      <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px;">
+        <button class="btn btn-ghost btn-sm" onclick="fillDemo('admin')">Admin Principal</button>
+        <button class="btn btn-ghost btn-sm" onclick="fillDemo('encargado')">Encargado</button>
+        <button class="btn btn-ghost btn-sm" onclick="fillDemo('v1')">Trabajador 1</button>
+        <button class="btn btn-ghost btn-sm" onclick="fillDemo('v2')">Trabajador 2</button>
+      </div>
+      <form id="loginForm">
+        <div style="margin-bottom:10px;">
+          <label>Usuario</label>
+          <input type="text" id="loginUser" required placeholder="admin / encargado / v1 / v2 / v3 / v4" />
+        </div>
+        <div style="margin-bottom:14px;">
+          <label>Contraseña</label>
+          <input type="password" id="loginPass" required placeholder="••••••" />
+        </div>
+        <button type="submit" class="btn btn-dark" style="width:100%;">Entrar</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <p><strong>Tecno Hogar</strong> — Préstamos y Beneficios · Creado por <strong>Ricky Ramos</strong></p>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = "tecno_hogar_state_v1";
+
+    const DEFAULT_STATE = {
+      generalWa: "5493705208335",
+      users: {
+        admin:     { pass: "1234", role: "admin",     name: "Administración Tecno Hogar", wa: "5493705208335" },
+        encargado: { pass: "1234", role: "manager",   name: "Encargado de Operaciones",   wa: "5493705208335" },
+        v1:        { pass: "1234", role: "worker",    name: "Trabajador 1",               wa: "5493705208335" },
+        v2:        { pass: "1234", role: "worker",    name: "Trabajador 2",               wa: "5493705208335" },
+        v3:        { pass: "1234", role: "worker",    name: "Trabajador 3",               wa: "5493705208335" },
+        v4:        { pass: "1234", role: "worker",    name: "Trabajador 4",               wa: "5493705208335" }
+      },
+      benefit: {
+        title: "Campaña de Beneficios Tecno Hogar",
+        desc: "Cada mes habilitamos un beneficio especial o entrega de premio entre los clientes al día y consultas registradas.",
+        status: "Activa"
+      },
+      clients: []
+    };
+
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || DEFAULT_STATE;
+    let currentUser = null;
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function getRefWorker() {
+      const params = new URLSearchParams(window.location.search);
+      const v = params.get("v");
+      if (v && state.users[v] && state.users[v].role === "worker") return v;
+      return null;
+    }
+
+    function clearRef() {
+      const url = new URL(window.location);
+      url.searchParams.delete("v");
+      window.history.replaceState({}, "", url);
+      renderPublic();
+    }
+
+    function getActiveWa() {
+      const ref = getRefWorker();
+      if (ref && state.users[ref].wa) return state.users[ref].wa;
+      return state.generalWa;
+    }
+
+    function consultarPlan(planName) {
+      const ref = getRefWorker();
+      const asesorTxt = ref ? ` (referido por ${state.users[ref].name})` : "";
+      const msg = encodeURIComponent(`Hola Tecno Hogar, quiero consultar por el *${planName}*${asesorTxt}.`);
+      window.open(`https://wa.me/${getActiveWa()}?text=${msg}`, "_blank");
+    }
+
+    function renderPublic() {
+      const ref = getRefWorker();
+      const banner = document.getElementById("refBanner");
+      if (ref) {
+        banner.style.display = "flex";
+        document.getElementById("refBannerText").textContent =
+          `Estás consultando con el enlace directo de ${state.users[ref].name}. Los botones de WhatsApp van a su línea.`;
+      } else {
+        banner.style.display = "none";
+      }
+
+      const heroMsg = encodeURIComponent("Hola Tecno Hogar, quiero consultar por un préstamo y los beneficios vigentes.");
+      document.getElementById("heroWaBtn").href = `https://wa.me/${getActiveWa()}?text=${heroMsg}`;
+
+      document.getElementById("benefitTitle").textContent = state.benefit.title;
+      document.getElementById("benefitDesc").textContent = state.benefit.desc;
+      document.getElementById("benefitStatus").textContent = state.benefit.status;
+    }
+
+    document.getElementById("btnOpenLogin").onclick = () => document.getElementById("loginModal").classList.add("open");
+    function closeLogin() { document.getElementById("loginModal").classList.remove("open"); }
+    function fillDemo(user) {
+      document.getElementById("loginUser").value = user;
+      document.getElementById("loginPass").value = "1234";
+    }
+
+    document.getElementById("loginForm").onsubmit = (e) => {
+      e.preventDefault();
+      const u = document.getElementById("loginUser").value.trim().toLowerCase();
+      const p = document.getElementById("loginPass").value;
+      if (!state.users[u] || state.users[u].pass !== p) {
+        alert("Usuario o contraseña incorrectos.");
+        return;
+      }
+      currentUser = { id: u, ...state.users[u] };
+      closeLogin();
+      document.getElementById("btnOpenLogin").style.display = "none";
+      document.getElementById("btnLogout").style.display = "inline-flex";
+      renderPanels();
+    };
+
+    document.getElementById("btnLogout").onclick = () => {
+      currentUser = null;
+      document.getElementById("btnOpenLogin").style.display = "inline-flex";
+      document.getElementById("btnLogout").style.display = "none";
+      document.querySelectorAll(".panel-box").forEach(el => el.classList.remove("active"));
+    };
+
+    function renderPanels() {
+      document.querySelectorAll(".panel-box").forEach(el => el.classList.remove("active"));
+      if (!currentUser) return;
+
+      if (currentUser.role === "worker") {
+        renderWorkerPanel();
+      } else if (currentUser.role === "manager") {
+        renderManagerPanel();
+      } else if (currentUser.role === "admin") {
+        renderAdminPanel();
+      }
+    }
+
+    function renderWorkerPanel() {
+      const panel = document.getElementById("workerPanel");
+      panel.classList.add("active");
+      document.getElementById("workerGreeting").textContent = `Hola, ${currentUser.name}`;
+
+      const mine = state.clients.filter(c => c.workerId === currentUser.id);
+      const approved = mine.filter(c => c.status === "Aprobado");
+      const totalCom = approved.reduce((acc, c) => acc + Number(c.commission || 0), 0);
+
+      document.getElementById("workerStats").innerHTML = `
+        <div class="stat"><div class="num">${mine.length}</div><div class="lbl">Clientes cargados</div></div>
+        <div class="stat"><div class="num">${approved.length}</div><div class="lbl">Aprobados</div></div>
+        <div class="stat"><div class="num">$${totalCom.toLocaleString("es-AR")}</div><div class="lbl">Comisión aprobada</div></div>
+      `;
+
+      document.getElementById("workerTableBody").innerHTML = mine.map(c => `
+        <tr>
+          <td>${c.name}</td>
+          <td>${c.phone}</td>
+          <td>${c.dni}</td>
+          <td>${c.plan}</td>
+          <td>$${Number(c.commission).toLocaleString("es-AR")}</td>
+          <td><span class="status-badge ${c.status === "Aprobado" ? "st-aprobado" : "st-pendiente"}">${c.status}</span></td>
+        </tr>
+      `).join("") || `<tr><td colspan="6">Todavía no cargaste clientes.</td></tr>`;
+    }
+
+    document.getElementById("workerClientForm").onsubmit = (e) => {
+      e.preventDefault();
+      state.clients.push({
+        id: Date.now(),
+        name: document.getElementById("wcName").value.trim(),
+        phone: document.getElementById("wcPhone").value.trim(),
+        dni: document.getElementById("wcDni").value.trim(),
+        plan: document.getElementById("wcPlan").value,
+        commission: Number(document.getElementById("wcCommission").value || 0),
+        status: "Pendiente",
+        workerId: currentUser.id,
+        notes: document.getElementById("wcNotes").value.trim()
+      });
+      saveState();
+      e.target.reset();
+      renderWorkerPanel();
+    };
+
+    function copyWorkerLink() {
+      const link = `${window.location.origin}${window.location.pathname}?v=${currentUser.id}`;
+      navigator.clipboard?.writeText(link);
+      alert("Enlace copiado: " + link);
+    }
+
+    function renderManagerPanel() {
+      const panel = document.getElementById("managerPanel");
+      panel.classList.add("active");
+      document.getElementById("mgrBenefitTitle").value = state.benefit.title;
+      document.getElementById("mgrBenefitStatus").value = state.benefit.status;
+      document.getElementById("mgrBenefitDesc").value = state.benefit.desc;
+
+      document.getElementById("managerStats").innerHTML = `
+        <div class="stat"><div class="num">${state.clients.length}</div><div class="lbl">Total clientes equipo</div></div>
+        <div class="stat"><div class="num">${state.clients.filter(c => c.status === "Pendiente").length}</div><div class="lbl">Pendientes de revisión</div></div>
+        <div class="stat"><div class="num">${state.clients.filter(c => c.status === "Aprobado").length}</div><div class="lbl">Aprobados</div></div>
+      `;
+
+      document.getElementById("managerTableBody").innerHTML = state.clients.map(c => `
+        <tr>
+          <td>${c.name}</td>
+          <td>${state.users[c.workerId]?.name || c.workerId}</td>
+          <td>${c.plan}</td>
+          <td>$${Number(c.commission).toLocaleString("es-AR")}</td>
+          <td><span class="status-badge ${c.status === "Aprobado" ? "st-aprobado" : "st-pendiente"}">${c.status}</span></td>
+          <td>
+            <button class="btn btn-ghost btn-sm" onclick="toggleStatus(${c.id}, 'manager')">
+              ${c.status === "Aprobado" ? "Marcar Pendiente" : "Aprobar"}
+            </button>
+          </td>
+        </tr>
+      `).join("") || `<tr><td colspan="6">Sin clientes cargados todavía.</td></tr>`;
+    }
+
+    function saveBenefitFromManager() {
+      state.benefit.title = document.getElementById("mgrBenefitTitle").value.trim();
+      state.benefit.status = document.getElementById("mgrBenefitStatus").value;
+      state.benefit.desc = document.getElementById("mgrBenefitDesc").value.trim();
+      saveState();
+      renderPublic();
+      alert("Campaña de beneficios actualizada.");
+    }
+
+    function renderAdminPanel() {
+      const panel = document.getElementById("adminPanel");
+      panel.classList.add("active");
+      const totalCom = state.clients
+        .filter(c => c.status === "Aprobado")
+        .reduce((acc, c) => acc + Number(c.commission || 0), 0);
+
+      document.getElementById("adminStats").innerHTML = `
+        <div class="stat"><div class="num">${state.clients.length}</div><div class="lbl">Clientes registrados</div></div>
+        <div class="stat"><div class="num">4</div><div class="lbl">Trabajadores activos</div></div>
+        <div class="stat"><div class="num">$${totalCom.toLocaleString("es-AR")}</div><div class="lbl">Total comisiones aprobadas</div></div>
+      `;
+
+      document.getElementById("admGeneralWa").value = state.generalWa;
+      document.getElementById("admWa_v1").value = state.users.v1.wa;
+      document.getElementById("admWa_v2").value = state.users.v2.wa;
+      document.getElementById("admWa_v3").value = state.users.v3.wa;
+      document.getElementById("admWa_v4").value = state.users.v4.wa;
+
+      document.getElementById("adminTableBody").innerHTML = state.clients.map(c => `
+        <tr>
+          <td>${c.name}</td>
+          <td>${c.phone}</td>
+          <td>${c.dni}</td>
+          <td>${state.users[c.workerId]?.name || c.workerId}</td>
+          <td>${c.plan}</td>
+          <td>$${Number(c.commission).toLocaleString("es-AR")}</td>
+          <td><span class="status-badge ${c.status === "Aprobado" ? "st-aprobado" : "st-pendiente"}">${c.status}</span></td>
+          <td style="display:flex; gap:6px;">
+            <button class="btn btn-ghost btn-sm" onclick="toggleStatus(${c.id}, 'admin')">Cambiar estado</button>
+            <button class="btn btn-ghost btn-sm" onclick="deleteClient(${c.id})">Eliminar</button>
+          </td>
+        </tr>
+      `).join("") || `<tr><td colspan="8">Sin clientes registrados todavía.</td></tr>`;
+    }
+
+    function saveAdminNumbers() {
+      state.generalWa = document.getElementById("admGeneralWa").value.trim();
+      state.users.v1.wa = document.getElementById("admWa_v1").value.trim();
+      state.users.v2.wa = document.getElementById("admWa_v2").value.trim();
+      state.users.v3.wa = document.getElementById("admWa_v3").value.trim();
+      state.users.v4.wa = document.getElementById("admWa_v4").value.trim();
+      saveState();
+      renderPublic();
+      alert("Números de WhatsApp guardados.");
+    }
+
+    function toggleStatus(id, fromPanel) {
+      const item = state.clients.find(c => c.id === id);
+      if (!item) return;
+      item.status = item.status === "Aprobado" ? "Pendiente" : "Aprobado";
+      saveState();
+      if (fromPanel === "manager") renderManagerPanel();
+      else renderAdminPanel();
+    }
+
+    function deleteClient(id) {
+      if (!confirm("¿Eliminar este registro de la base centralizada?")) return;
+      state.clients = state.clients.filter(c => c.id !== id);
+      saveState();
+      renderAdminPanel();
+    }
+
+    renderPublic();
+  </script>
+</body>
+</html>
