@@ -116,7 +116,7 @@
       color: #fff;
       border-radius: 20px;
       padding: 32px 24px;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
     .hero h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1.15; margin-bottom: 10px; }
     .hero p { color: #e0f2fe; max-width: 720px; margin-bottom: 14px; font-size: 1rem; }
@@ -139,6 +139,59 @@
       border-top: 1px solid rgba(255,255,255,0.2);
       font-size: 0.86rem;
     }
+
+    .ranks-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 26px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .ranks-strip-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .ranks-strip-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+    .ranks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .rank-box {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .rank-box-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    .rank-member-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-size: 0.84rem;
+      margin-bottom: 6px;
+    }
+    .rank-member-chip:last-child { margin-bottom: 0; }
 
     h2.section-title { font-size: 1.35rem; margin-bottom: 14px; color: var(--primary-dark); }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 28px; }
@@ -479,6 +532,18 @@
         <a id="teamSetupLink" href="#acceso" class="btn btn-ghost btn-sm" onclick="openLoginModal()">Enlace equipo: generar usuario</a>
         <button type="button" class="btn btn-ghost btn-sm" onclick="copyTeamSetupLink()">Copiar enlace para equipo</button>
       </div>
+    </section>
+
+    <!-- RANGOS VISIBLES EN PANEL PRINCIPAL: ADMIN PRINCIPAL / ENCARGADO / TRABAJADORES (SOLO ESOS) -->
+    <section id="teamRanksStrip" class="ranks-strip">
+      <div class="ranks-strip-header">
+        <span class="ranks-strip-title">Equipo: Admin Principal / Encargado / Trabajadores</span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <input type="text" id="rankSearchInput" placeholder="Buscar posición o usuario..." oninput="renderTeamRanksStrip()" style="width:auto; min-width:200px; padding:6px 10px; font-size:0.84rem;" />
+          <button type="button" class="btn btn-dark btn-sm" onclick="openCreateTeamUserModal()">+ Crear usuario</button>
+        </div>
+      </div>
+      <div id="teamRanksGrid" class="ranks-grid"></div>
     </section>
 
     <section id="flyersSection" style="display:none;">
@@ -834,7 +899,7 @@
       </div>
 
       <div class="card" style="margin-bottom:20px; background:#f8fafc;">
-        <h3>Equipo: Administrador General, Encargado y Trabajadores (Dar de baja / Activar)</h3>
+        <h3>Equipo: Admin Principal, Encargado y Trabajadores (Dar de baja / Activar)</h3>
         <div class="table-wrap" style="margin-top:10px;">
           <table>
             <thead>
@@ -883,6 +948,46 @@
     </section>
   </main>
 
+  <!-- MODAL CREAR USUARIO VISIBLE PARA EL EQUIPO (SIN MOSTRAR NI CREAR CUENTA DEL ADMIN TOTAL) -->
+  <div id="createTeamUserModal" class="modal-backdrop">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3>Crear usuario del equipo</h3>
+        <button class="btn btn-ghost btn-sm" onclick="closeCreateTeamUserModal()">✕</button>
+      </div>
+      <p style="font-size:0.82rem; color:var(--muted); margin-bottom:12px;">
+        El usuario creado será visible para todos los miembros del equipo.
+      </p>
+      <form id="createTeamUserForm">
+        <div style="margin-bottom:10px;">
+          <label>Posición / Rango *</label>
+          <select id="newTeamUserRole" required>
+            <option value="worker">Trabajador</option>
+            <option value="manager">Encargado</option>
+            <option value="admin_general">Admin Principal</option>
+          </select>
+        </div>
+        <div style="margin-bottom:10px;">
+          <label>Nombre *</label>
+          <input type="text" id="newTeamUserName" required placeholder="Ej. Juan Pérez" />
+        </div>
+        <div style="margin-bottom:10px;">
+          <label>Usuario *</label>
+          <input type="text" id="newTeamUserLogin" required placeholder="Ej. juanperez" />
+        </div>
+        <div style="margin-bottom:10px;">
+          <label>Contraseña *</label>
+          <input type="text" id="newTeamUserPass" required placeholder="Ej. 1234" />
+        </div>
+        <div style="margin-bottom:14px;">
+          <label>WhatsApp (+549370...)</label>
+          <input type="text" id="newTeamUserWa" value="+549370" placeholder="+549370" />
+        </div>
+        <button type="submit" class="btn btn-dark" style="width:100%;">Crear usuario visible</button>
+      </form>
+    </div>
+  </div>
+
   <div id="loginModal" class="modal-backdrop">
     <div class="modal">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
@@ -911,7 +1016,7 @@
   </footer>
 
   <script>
-    const STORAGE_KEY = "tecno_hogar_state_v15";
+    const STORAGE_KEY = "tecno_hogar_state_v16";
     const BASE_WA_PREFIX = "+549370";
     const WORKER_SLOTS = ["v1", "v2", "v3", "v4"];
     const SHARED_LEAD_SLOTS = ["admingen", "encargado"];
@@ -951,17 +1056,19 @@
           wa: "+549370",
           bio: "",
           photos: [],
-          active: true
+          active: true,
+          hiddenFromTeam: true
         },
         admingen: {
           username: "admingeneral",
           pass: "1234",
           role: "admin_general",
-          name: "Administrador General",
+          name: "Admin Principal",
           wa: "+549370",
           bio: "",
           photos: [],
-          active: true
+          active: true,
+          hiddenFromTeam: false
         },
         encargado: {
           username: "encargado",
@@ -971,7 +1078,8 @@
           wa: "+549370",
           bio: "",
           photos: [],
-          active: true
+          active: true,
+          hiddenFromTeam: false
         },
         v1: {
           username: "trabajador1",
@@ -981,7 +1089,8 @@
           wa: "+549370",
           bio: "Atención directa de préstamos y beneficios Tecno Hogar.",
           photos: [],
-          active: true
+          active: true,
+          hiddenFromTeam: false
         },
         v2: {
           username: "trabajador2",
@@ -991,7 +1100,8 @@
           wa: "+549370",
           bio: "Atención directa de préstamos y beneficios Tecno Hogar.",
           photos: [],
-          active: true
+          active: true,
+          hiddenFromTeam: false
         },
         v3: {
           username: "trabajador3",
@@ -1001,7 +1111,8 @@
           wa: "+549370",
           bio: "Atención directa de préstamos y beneficios Tecno Hogar.",
           photos: [],
-          active: true
+          active: true,
+          hiddenFromTeam: false
         },
         v4: {
           username: "trabajador4",
@@ -1011,7 +1122,8 @@
           wa: "+549370",
           bio: "Atención directa de préstamos y beneficios Tecno Hogar.",
           photos: [],
-          active: true
+          active: true,
+          hiddenFromTeam: false
         }
       },
       benefit: {
@@ -1033,10 +1145,15 @@
     WORKER_SLOTS.forEach(s => {
       if (!Array.isArray(state.workerPrivateChats[s])) state.workerPrivateChats[s] = [];
     });
-    Object.values(state.users || {}).forEach(u => {
+    Object.entries(state.users || {}).forEach(([k, u]) => {
       if (typeof u.active !== "boolean") u.active = true;
       if (!Array.isArray(u.photos)) u.photos = [];
       if (typeof u.bio !== "string") u.bio = "";
+      if (k === "ricky" || u.role === "admin_total") {
+        u.hiddenFromTeam = true;
+      } else if (typeof u.hiddenFromTeam !== "boolean") {
+        u.hiddenFromTeam = false;
+      }
     });
 
     let currentSlotKey = null;
@@ -1082,6 +1199,122 @@
     function copyTeamSetupLink() {
       copyTextToClipboard(getTeamSetupUrl(), "Enlace para el equipo copiado:");
     }
+
+    function getRankLabelForDisplay(role) {
+      if (role === "admin_general") return "Admin Principal";
+      if (role === "manager") return "Encargado";
+      if (role === "worker") return "Trabajadores";
+      return "Trabajadores";
+    }
+
+    function getVisibleTeamEntries() {
+      return Object.entries(state.users || {})
+        .filter(([slotKey, u]) => slotKey !== "ricky" && u.role !== "admin_total" && u.hiddenFromTeam !== true);
+    }
+
+    function renderTeamRanksStrip() {
+      const grid = document.getElementById("teamRanksGrid");
+      if (!grid) return;
+
+      const q = (document.getElementById("rankSearchInput")?.value || "").trim().toLowerCase();
+      const entries = getVisibleTeamEntries().filter(([slotKey, u]) => {
+        if (!q) return true;
+        const rankText = getRankLabelForDisplay(u.role).toLowerCase();
+        return (
+          rankText.includes(q) ||
+          (u.name || "").toLowerCase().includes(q) ||
+          (u.username || "").toLowerCase().includes(q) ||
+          slotKey.toLowerCase().includes(q)
+        );
+      });
+
+      const groups = [
+        { role: "admin_general", label: "Admin Principal" },
+        { role: "manager", label: "Encargado" },
+        { role: "worker", label: "Trabajadores" }
+      ];
+
+      grid.innerHTML = groups.map(grp => {
+        const members = entries.filter(([, u]) => u.role === grp.role);
+        return `
+          <div class="rank-box">
+            <div class="rank-box-title">${grp.label}</div>
+            ${members.length
+              ? members.map(([slotKey, u]) => {
+                  const isActive = u.active !== false;
+                  return `
+                    <div class="rank-member-chip">
+                      <div>
+                        <strong>${u.name}</strong>
+                        <div style="font-size:0.75rem; color:var(--muted);">@${u.username || slotKey}</div>
+                      </div>
+                      <span class="status-badge ${isActive ? "st-aprobado" : "st-rechazado"}">${isActive ? "Activo" : "Baja"}</span>
+                    </div>
+                  `;
+                }).join("")
+              : `<div style="font-size:0.8rem; color:var(--muted);">Sin coincidencias</div>`
+            }
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openCreateTeamUserModal() {
+      document.getElementById("createTeamUserModal").classList.add("open");
+    }
+
+    function closeCreateTeamUserModal() {
+      document.getElementById("createTeamUserModal").classList.remove("open");
+    }
+
+    document.getElementById("createTeamUserForm").onsubmit = (e) => {
+      e.preventDefault();
+      const role = document.getElementById("newTeamUserRole").value;
+      const name = document.getElementById("newTeamUserName").value.trim();
+      const username = document.getElementById("newTeamUserLogin").value.trim().toLowerCase();
+      const pass = document.getElementById("newTeamUserPass").value;
+      const wa = normalizeWaInput(document.getElementById("newTeamUserWa").value);
+
+      if (!name || !username || !pass) {
+        alert("Completá nombre, usuario y contraseña.");
+        return;
+      }
+      if (role === "admin_total" || username === "ricky") {
+        alert("No permitido.");
+        return;
+      }
+
+      for (const [k, uObj] of Object.entries(state.users)) {
+        if (k.toLowerCase() === username || (uObj.username || "").toLowerCase() === username) {
+          alert("Ese usuario ya existe.");
+          return;
+        }
+      }
+
+      const newSlot = `u_${Date.now()}`;
+      state.users[newSlot] = {
+        username,
+        pass,
+        role,
+        name,
+        wa,
+        bio: "Atención directa de préstamos y beneficios Tecno Hogar.",
+        photos: [],
+        active: true,
+        hiddenFromTeam: false
+      };
+      if (role === "worker") {
+        state.workerPrivateChats[newSlot] = [];
+      }
+
+      saveState();
+      e.target.reset();
+      document.getElementById("newTeamUserWa").value = BASE_WA_PREFIX;
+      closeCreateTeamUserModal();
+      renderTeamRanksStrip();
+      renderPanels();
+      alert(`Usuario "${username}" creado y visible para todo el equipo.`);
+    };
 
     function findUserSlotByLogin(inputUser, inputPass) {
       const uClean = inputUser.trim().toLowerCase();
@@ -1222,6 +1455,7 @@
       document.getElementById("benefitDesc").textContent = state.benefit.desc;
       document.getElementById("benefitStatus").textContent = state.benefit.status;
 
+      renderTeamRanksStrip();
       renderFlyers();
       renderPublicPolls();
     }
@@ -1388,7 +1622,7 @@
 
     function getDisplayRoleLabel(role) {
       if (role === "admin_total") return "Administrador Total";
-      if (role === "admin_general") return "Administrador General";
+      if (role === "admin_general") return "Admin Principal";
       if (role === "manager") return "Encargado";
       if (role === "worker") return "Trabajador";
       return "Equipo";
@@ -1405,9 +1639,10 @@
     function toggleWorkerActive(slot) {
       const actor = state.users[currentSlotKey];
       if (!actor || !hasFullOpsAccess(actor.role)) return;
-      if (!WORKER_SLOTS.includes(slot) || state.users[slot]?.role !== "worker") return;
+      if (slot === "ricky" || state.users[slot]?.role === "admin_total") return;
 
       const emp = state.users[slot];
+      if (!emp) return;
       const nextActive = emp.active === false ? true : false;
       const msg = nextActive
         ? `¿Reactivar la cuenta de ${emp.name}?`
@@ -1826,8 +2061,8 @@
     function renderOpsWorkersEditor() {
       const listEl = document.getElementById("opsWorkersEditorList");
       if (!listEl) return;
-      listEl.innerHTML = WORKER_SLOTS.map((slot, idx) => {
-        const emp = state.users[slot];
+      const workerEntries = Object.entries(state.users).filter(([slot, u]) => slot !== "ricky" && u.role === "worker");
+      listEl.innerHTML = workerEntries.map(([slot, emp], idx) => {
         const isActive = emp.active !== false;
         return `
           <div class="card" style="margin-bottom:12px; padding:14px; background:#fff;">
@@ -1867,7 +2102,7 @@
     function saveWorkerByOps(slot) {
       const actor = state.users[currentSlotKey];
       if (!actor || !hasFullOpsAccess(actor.role)) return;
-      if (!WORKER_SLOTS.includes(slot) || state.users[slot]?.role !== "worker") return;
+      if (slot === "ricky" || state.users[slot]?.role !== "worker") return;
 
       const newName = document.getElementById(`opsEmpName_${slot}`).value.trim();
       const newUser = document.getElementById(`opsEmpUser_${slot}`).value.trim().toLowerCase();
@@ -1983,8 +2218,8 @@
       const box = document.getElementById("rootAllWorkerChatsBox");
       if (!box || state.users[currentSlotKey]?.role !== "admin_total") return;
 
-      box.innerHTML = WORKER_SLOTS.map((slot, idx) => {
-        const w = state.users[slot];
+      const workerEntries = Object.entries(state.users).filter(([slot, u]) => slot !== "ricky" && u.role === "worker");
+      box.innerHTML = workerEntries.map(([slot, w], idx) => {
         const msgs = state.workerPrivateChats[slot] || [];
         return `
           <div class="card" style="margin-bottom:12px; padding:14px; background:#fff;">
@@ -2010,11 +2245,12 @@
       const panel = document.getElementById("rootAccessPanel");
       panel.classList.add("active");
 
-      const activeWorkersCount = WORKER_SLOTS.filter(s => state.users[s]?.active !== false).length;
+      const workerEntries = Object.entries(state.users).filter(([slot, u]) => slot !== "ricky" && u.role === "worker");
+      const activeWorkersCount = workerEntries.filter(([, u]) => u.active !== false).length;
 
       document.getElementById("rootStats").innerHTML = `
         <div class="stat"><div class="num">${state.clients.length}</div><div class="lbl">Total clientes</div></div>
-        <div class="stat"><div class="num">${activeWorkersCount}/4</div><div class="lbl">Trabajadores activos</div></div>
+        <div class="stat"><div class="num">${activeWorkersCount}/${workerEntries.length}</div><div class="lbl">Trabajadores activos</div></div>
         <div class="stat"><div class="num">${state.clients.filter(c => c.status === "Aprobado").length}</div><div class="lbl">Aprobados</div></div>
         <div class="stat"><div class="num">${state.clients.filter(c => c.status === "Venta").length}</div><div class="lbl">Ventas</div></div>
         <div class="stat"><div class="num">${state.clients.filter(c => c.status === "Entregado").length}</div><div class="lbl">Entregados</div></div>
@@ -2023,16 +2259,15 @@
 
       renderRootAllWorkerChats();
 
-      document.getElementById("rootWa_v1").value = normalizeWaInput(state.users.v1.wa);
-      document.getElementById("rootWa_v2").value = normalizeWaInput(state.users.v2.wa);
-      document.getElementById("rootWa_v3").value = normalizeWaInput(state.users.v3.wa);
-      document.getElementById("rootWa_v4").value = normalizeWaInput(state.users.v4.wa);
+      document.getElementById("rootWa_v1").value = normalizeWaInput(state.users.v1?.wa);
+      document.getElementById("rootWa_v2").value = normalizeWaInput(state.users.v2?.wa);
+      document.getElementById("rootWa_v3").value = normalizeWaInput(state.users.v3?.wa);
+      document.getElementById("rootWa_v4").value = normalizeWaInput(state.users.v4?.wa);
 
-      const managedSlots = ["admingen", "encargado", "v1", "v2", "v3", "v4"];
-      document.getElementById("rootUsersTableBody").innerHTML = managedSlots.map((slot, idx) => {
-        const u = state.users[slot];
+      const managedEntries = Object.entries(state.users).filter(([slot, u]) => slot !== "ricky" && u.role !== "admin_total");
+      document.getElementById("rootUsersTableBody").innerHTML = managedEntries.map(([slot, u], idx) => {
         const isActive = u.active !== false;
-        const canToggle = WORKER_SLOTS.includes(slot);
+        const canToggle = u.role === "worker";
         return `
           <tr>
             <td><strong>${idx + 1}</strong></td>
@@ -2059,14 +2294,14 @@
 
     function saveNumbersFromRoot() {
       if (state.users[currentSlotKey]?.role !== "admin_total") return;
-      state.users.v1.wa = normalizeWaInput(document.getElementById("rootWa_v1").value);
-      state.users.v2.wa = normalizeWaInput(document.getElementById("rootWa_v2").value);
-      state.users.v3.wa = normalizeWaInput(document.getElementById("rootWa_v3").value);
-      state.users.v4.wa = normalizeWaInput(document.getElementById("rootWa_v4").value);
+      if (state.users.v1) state.users.v1.wa = normalizeWaInput(document.getElementById("rootWa_v1").value);
+      if (state.users.v2) state.users.v2.wa = normalizeWaInput(document.getElementById("rootWa_v2").value);
+      if (state.users.v3) state.users.v3.wa = normalizeWaInput(document.getElementById("rootWa_v3").value);
+      if (state.users.v4) state.users.v4.wa = normalizeWaInput(document.getElementById("rootWa_v4").value);
       saveState();
       renderPublic();
       renderRootPanel();
-      alert("Números de los 4 trabajadores guardados.");
+      alert("Números de los trabajadores guardados.");
     }
 
     function setClientStatus(id, newStatus) {
