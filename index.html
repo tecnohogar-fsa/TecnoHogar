@@ -112,7 +112,7 @@
     }
 
     .hero {
-      background: linear-gradient(120deg, #092752 0%, #0f3d7c 60%, #0369a1 100%);
+      background: linear-gradient(120deg, var(--primary-dark) 0%, var(--primary) 65%, var(--accent) 100%);
       color: #fff;
       border-radius: 20px;
       padding: 32px 24px;
@@ -159,7 +159,7 @@
     .ranks-strip-title {
       font-size: 0.95rem;
       font-weight: 800;
-      color: var(--primary-dark);
+      color: var(--primary);
     }
     .ranks-grid {
       display: grid;
@@ -168,7 +168,7 @@
     }
     .rank-box {
       border: 1px solid var(--border);
-      background: #f8fafc;
+      background: var(--bg);
       border-radius: 12px;
       padding: 10px 12px;
     }
@@ -184,17 +184,54 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      background: #fff;
-      border: 1px solid #e2e8f0;
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 6px 9px;
+      padding: 7px 9px;
       font-size: 0.84rem;
       margin-bottom: 6px;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .rank-member-chip:hover {
+      border-color: var(--accent);
+      background: #f8fafc;
     }
     .rank-member-chip:last-child { margin-bottom: 0; }
+    .rank-member-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .rank-photo-thumb {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: #e2e8f0;
+      flex-shrink: 0;
+    }
+    .rank-member-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
 
-    h2.section-title { font-size: 1.35rem; margin-bottom: 14px; color: var(--primary-dark); }
+    .live-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .live-dot.online { background: #16a34a; box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2); }
+    .live-dot.offline { background: #dc2626; box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.18); }
+
+    h2.section-title { font-size: 1.35rem; margin-bottom: 14px; color: var(--primary); }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 28px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 28px; }
 
     .card {
       background: var(--surface);
@@ -203,7 +240,7 @@
       padding: 20px;
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     }
-    .card h3 { font-size: 1.1rem; color: var(--primary-dark); margin-bottom: 6px; }
+    .card h3 { font-size: 1.1rem; color: var(--primary); margin-bottom: 6px; }
     .card p.desc { color: var(--muted); font-size: 0.92rem; margin-bottom: 14px; }
     .tag {
       display: inline-block;
@@ -216,7 +253,7 @@
       margin-bottom: 10px;
     }
     .meta-list { list-style: none; font-size: 0.88rem; color: var(--text); margin-bottom: 16px; }
-    .meta-list li { padding: 4px 0; border-bottom: 1px dashed #e2e8f0; }
+    .meta-list li { padding: 4px 0; border-bottom: 1px dashed var(--border); }
     .meta-list li:last-child { border-bottom: none; }
 
     .flyer-gallery {
@@ -231,27 +268,60 @@
       border-radius: var(--radius);
       overflow: hidden;
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
     }
-    .flyer-card img {
+    .flyer-card img,
+    .flyer-card video {
       width: 100%;
       height: 200px;
       object-fit: cover;
       display: block;
-      background: #e2e8f0;
+      background: #0f172a;
+    }
+    .flyer-body {
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
     }
     .flyer-caption {
-      padding: 10px 12px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--primary-dark);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
+    .flyer-text {
+      font-size: 0.84rem;
+      color: var(--text);
+      white-space: pre-line;
+    }
+    .audit-stamp {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .custom-section-block { margin-bottom: 28px; }
+
+    .structure-item-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
 
     .poll-card {
-      background: #fff;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px;
@@ -284,7 +354,57 @@
       font-size: 0.78rem;
       font-weight: 700;
       background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .sheet-switch-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 12px;
+    }
+    .sheet-tab-btn {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
       color: var(--text);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .sheet-tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .finance-embed-wrap {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--bg);
+      margin-bottom: 20px;
+    }
+    .finance-embed-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      background: #eef2f7;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .finance-embed-frame {
+      width: 100%;
+      height: 380px;
+      border: none;
+      display: block;
+      background: #ffffff;
     }
 
     .stats-grid {
@@ -294,7 +414,7 @@
       margin-bottom: 20px;
     }
     .stat {
-      background: #f8fafc;
+      background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px;
@@ -316,15 +436,27 @@
       border-radius: 9px;
       font-size: 0.92rem;
       background: #fff;
+      color: #0f172a;
+    }
+    input[type="color"] {
+      padding: 4px;
+      height: 40px;
+      cursor: pointer;
     }
     textarea { min-height: 76px; resize: vertical; }
 
     .search-box {
-      background: #f8fafc;
+      background: var(--bg);
       border: 1px solid #cbd5e1;
       border-radius: 12px;
       padding: 12px 14px;
       margin-bottom: 14px;
+    }
+    .filter-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
     }
 
     .link-chip {
@@ -335,8 +467,52 @@
       font-size: 0.84rem;
       word-break: break-all;
       margin-bottom: 10px;
-      color: var(--primary-dark);
+      color: #0f172a;
       font-weight: 600;
+    }
+
+    .worker-picker-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .worker-picker-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 0.84rem;
+      transition: 0.15s ease;
+    }
+    .worker-picker-btn.selected {
+      border-color: var(--primary);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    .live-panels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .live-panel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
     }
 
     .expandable-clients-list {
@@ -346,17 +522,14 @@
       margin-top: 10px;
     }
     .client-expand-card {
-      background: #fff;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 12px 14px;
       box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
       transition: 0.15s ease;
     }
-    .client-expand-card.expanded {
-      border-color: var(--accent);
-      background: #f8fbff;
-    }
+    .client-expand-card.expanded { border-color: var(--accent); }
     .client-summary-row {
       display: flex;
       flex-wrap: wrap;
@@ -376,11 +549,9 @@
       display: none;
       margin-top: 12px;
       padding-top: 12px;
-      border-top: 1px dashed #cbd5e1;
+      border-top: 1px dashed var(--border);
     }
-    .client-expand-card.expanded .client-details-drawer {
-      display: block;
-    }
+    .client-expand-card.expanded .client-details-drawer { display: block; }
     .client-detail-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -402,7 +573,7 @@
     }
 
     .chat-box {
-      background: #f8fafc;
+      background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 14px;
@@ -418,7 +589,7 @@
       padding-right: 4px;
     }
     .chat-msg {
-      background: #fff;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 9px 12px;
@@ -433,17 +604,13 @@
       margin-bottom: 3px;
       font-weight: 700;
     }
-    .chat-form {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .chat-form { display: flex; gap: 8px; flex-wrap: wrap; }
     .chat-form input { flex: 1; min-width: 200px; }
 
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
     th, td { padding: 10px 10px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
-    th { background: #f8fafc; color: var(--muted); font-size: 0.78rem; text-transform: uppercase; }
+    th { background: var(--bg); color: var(--muted); font-size: 0.78rem; text-transform: uppercase; }
 
     .status-badge {
       padding: 3px 9px;
@@ -469,11 +636,31 @@
     .modal-backdrop.open { display: flex; }
     .modal {
       background: #fff;
+      color: #0f172a;
       border-radius: 16px;
-      max-width: 420px;
+      max-width: 440px;
       width: 100%;
       padding: 22px;
       box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .mode-tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+    .mode-tab {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #f1f5f9;
+      color: #0f172a;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mode-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
     }
 
     footer {
@@ -514,7 +701,9 @@
           <div id="refBannerText" style="font-size:0.86rem;"></div>
         </div>
       </div>
-      <button class="btn btn-ghost btn-sm" onclick="clearRef()">Ver línea general</button>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <button class="btn btn-ghost btn-sm" onclick="clearRef()">Ver línea general</button>
+      </div>
     </div>
 
     <section id="acceso" class="hero">
@@ -529,15 +718,17 @@
       </div>
       <div class="hero-links">
         <button type="button" class="btn btn-ghost btn-sm" onclick="copyPublicPageLink()">Copiar enlace de la página</button>
-        <a id="teamSetupLink" href="#acceso" class="btn btn-ghost btn-sm" onclick="openLoginModal()">Enlace equipo: generar usuario</a>
+        <a id="teamSetupLink" href="#acceso" class="btn btn-ghost btn-sm" onclick="openLoginModal()">Enlace equipo: ingresar / crear usuario</a>
         <button type="button" class="btn btn-ghost btn-sm" onclick="copyTeamSetupLink()">Copiar enlace para equipo</button>
       </div>
     </section>
 
-    <!-- RANGOS VISIBLES EN PANEL PRINCIPAL: ADMIN PRINCIPAL / ENCARGADO / TRABAJADORES (SOLO ESOS) -->
     <section id="teamRanksStrip" class="ranks-strip">
       <div class="ranks-strip-header">
-        <span class="ranks-strip-title">Equipo: Admin Principal / Encargado / Trabajadores</span>
+        <div>
+          <span class="ranks-strip-title">Equipo: Admin Principal / Encargado / Trabajadores</span>
+          <div style="font-size:0.78rem; color:var(--muted);">Tocá cualquier puesto o trabajador para ingresar con su usuario y clave o crear/configurar su acceso.</div>
+        </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
           <input type="text" id="rankSearchInput" placeholder="Buscar posición o usuario..." oninput="renderTeamRanksStrip()" style="width:auto; min-width:200px; padding:6px 10px; font-size:0.84rem;" />
           <button type="button" class="btn btn-dark btn-sm" onclick="openCreateTeamUserModal()">+ Crear usuario</button>
@@ -547,7 +738,7 @@
     </section>
 
     <section id="flyersSection" style="display:none;">
-      <h2 class="section-title">Flyers, Fotos y Novedades</h2>
+      <h2 class="section-title">Flyers, Fotos, Videos y Novedades</h2>
       <div id="flyersGallery" class="flyer-gallery"></div>
     </section>
 
@@ -619,24 +810,58 @@
       </div>
     </section>
 
-    <!-- PANEL INDIVIDUAL, CONFIGURACIÓN DE PANEL Y LISTA DE CLIENTES AMPLIABLE AUTOMÁTICA -->
+    <div id="customSectionsContainer"></div>
+
     <section id="personalSheetPanel" class="panel-box">
       <div class="panel-header">
         <div>
           <span class="role-pill" id="sheetRoleBadge">Panel Individual</span>
           <h2 id="sheetGreeting" style="margin-top:6px;"></h2>
-          <p style="font-size:0.85rem; color:var(--muted);">Configurá tu panel, subí flyers/fotos/encuestas y cargá o buscá tus clientes con producto, beneficio adquirido y estado.</p>
+          <p style="font-size:0.85rem; color:var(--muted);">Panel abierto hasta cerrar sesión: ambos enlaces listos, actividad en tiempo real, planillas de Préstamos y Clientes de Premios, chats y estructura editable.</p>
         </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;" id="workerLinkBox">
-          <button type="button" class="btn btn-dark btn-sm" onclick="copyWorkerLink()">Copiar mi propio enlace</button>
-          <a id="openMyLinkBtn" href="#" target="_blank" class="btn btn-ghost btn-sm">Abrir mi enlace</a>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;" id="panelHeaderActions">
+          <button type="button" class="btn btn-dark btn-sm" onclick="jumpToSection('teamChatSection')">Chat Grupal</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="jumpToPrivateChat()">Chat Privado</button>
+          <a id="openMyFinanceBtn" href="https://share.google/JsYh8TR2W8Gqy5fQm" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Abrir Enlace 1</a>
+          <a id="openMyPortalBtn" href="https://bit.ly/PortalDirecto" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Abrir Enlace 2</a>
+          <button type="button" class="btn btn-dark btn-sm" id="workerLinkBox" style="display:none;" onclick="copyWorkerLink()">Copiar mi propio enlace</button>
+          <a id="openMyLinkBtn" href="#" target="_blank" style="display:none;" class="btn btn-ghost btn-sm">Abrir mi enlace</a>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:20px; background:var(--bg); padding:14px;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+          <strong>Actividad del equipo en la página (en tiempo real)</strong>
+          <span style="font-size:0.78rem; color:var(--muted);">
+            <span class="live-dot online" style="vertical-align:middle;"></span> En línea ·
+            <span class="live-dot offline" style="vertical-align:middle;"></span> Sin actividad reciente
+          </span>
+        </div>
+        <div id="personalLiveTeamStrip" class="ranks-grid"></div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:20px;">
+        <div class="finance-embed-wrap" style="margin-bottom:0;">
+          <div class="finance-embed-toolbar">
+            <span>Enlace 1 Abierto (Panel Usuario)</span>
+            <a id="embedFinanceExternalLink" href="https://share.google/JsYh8TR2W8Gqy5fQm" target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-sm">Abrir externa</a>
+          </div>
+          <iframe id="panelFinanceIframe" class="finance-embed-frame" src="https://share.google/JsYh8TR2W8Gqy5fQm" title="Enlace 1 Panel Usuario"></iframe>
+        </div>
+
+        <div class="finance-embed-wrap" style="margin-bottom:0;">
+          <div class="finance-embed-toolbar">
+            <span>Enlace 2 Abierto (Panel Usuario)</span>
+            <a id="embedPortalExternalLink" href="https://bit.ly/PortalDirecto" target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-sm">Abrir externa</a>
+          </div>
+          <iframe id="panelPortalIframe" class="finance-embed-frame" src="https://bit.ly/PortalDirecto" title="Enlace 2 Panel Usuario"></iframe>
         </div>
       </div>
 
       <div class="stats-grid" id="sheetStats"></div>
 
-      <div id="userConfigSection" class="card" style="margin-bottom:20px; background:#f8fafc;">
-        <h3>Configuración de mi panel y usuario</h3>
+      <div id="userConfigSection" class="card" style="margin-bottom:20px; background:var(--bg);">
+        <h3>Ajustes de mi panel, colores, fondo y usuario</h3>
         <div id="workerLinkArea" style="display:none; margin-top:8px;">
           <p style="font-size:0.82rem; color:var(--muted); margin-bottom:6px;">Tu enlace personal:</p>
           <div id="myPersonalLinkDisplay" class="link-chip"></div>
@@ -656,35 +881,108 @@
             <input type="password" id="credPassword" placeholder="Dejar vacío para mantener" />
           </div>
           <div>
-            <label>Mi WhatsApp (+549370...)</label>
+            <label>Mi WhatsApp / Número (+549370...)</label>
             <input type="text" id="credWa" placeholder="+549370..." />
+          </div>
+          <div>
+            <label>Enlace 1 en mi panel (URL)</label>
+            <input type="url" id="credFinanceUrl" placeholder="https://..." />
+          </div>
+          <div>
+            <label>Enlace 2 en mi panel (URL)</label>
+            <input type="url" id="credPortalUrl" placeholder="https://..." />
           </div>
           <div style="grid-column: 1 / -1;">
             <label>Presentación / mensaje de mi panel</label>
             <input type="text" id="credBio" placeholder="Ej. Atención directa de préstamos y beneficios Tecno Hogar" />
           </div>
         </div>
-        <button type="button" class="btn btn-dark btn-sm" onclick="saveOwnAccountConfig()">Guardar configuración de usuario y panel</button>
+
+        <h4 style="margin:10px 0 8px; color:var(--primary);">Colores y fondo de página / panel</h4>
+        <div class="form-grid">
+          <div>
+            <label>Color de fondo</label>
+            <input type="color" id="themeBgColor" value="#f4f6fb" />
+          </div>
+          <div>
+            <label>Color principal</label>
+            <input type="color" id="themePrimaryColor" value="#0f3d7c" />
+          </div>
+          <div>
+            <label>Color de tarjetas y paneles</label>
+            <input type="color" id="themeSurfaceColor" value="#ffffff" />
+          </div>
+          <div>
+            <label>Color de texto</label>
+            <input type="color" id="themeTextColor" value="#0f172a" />
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <label>Imagen de fondo (opcional: URL o subir archivo)</label>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <input type="text" id="themeBgImageUrl" placeholder="https://... o vacío" style="flex:1; min-width:200px;" />
+              <input type="file" id="themeBgImageFile" accept="image/*" style="width:auto;" />
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-dark btn-sm" onclick="saveOwnAccountConfig()">Guardar ajustes de usuario, colores y panel</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="resetThemeColors()">Restaurar colores originales</button>
+        </div>
 
         <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
 
-        <h3 style="margin-bottom:8px;">Subir fotos o flyers desde mi panel</h3>
+        <h3 style="margin-bottom:8px;">Subir fotos, videos o flyers con texto desde mi panel</h3>
         <div class="form-grid">
           <div>
-            <label>Seleccionar foto o flyer</label>
-            <input type="file" id="panelMediaFile" accept="image/*" />
+            <label>Seleccionar foto, video o flyer</label>
+            <input type="file" id="panelMediaFile" accept="image/*,video/*" />
           </div>
           <div>
-            <label>Título o descripción</label>
-            <input type="text" id="panelMediaCaption" placeholder="Ej. Flyer campaña / Foto de atención" />
+            <label>Enlace de video opcional (YouTube / MP4 / URL)</label>
+            <input type="url" id="panelVideoUrl" placeholder="https://..." />
+          </div>
+          <div>
+            <label>Título o epígrafe</label>
+            <input type="text" id="panelMediaCaption" placeholder="Ej. Promo especial / Foto de atención" />
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <label>Escribir texto / mensaje junto a la foto o video</label>
+            <textarea id="panelMediaText" placeholder="Escribí el texto que acompaña a tu foto, video o flyer..."></textarea>
           </div>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-primary btn-sm" onclick="uploadMediaToOwnPanel()">Agregar foto a mi panel</button>
-          <button type="button" class="btn btn-ghost btn-sm" onclick="uploadMediaToPublicFlyers()">Publicar flyer en página principal</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="uploadMediaToOwnPanel()">Agregar foto o video a mi panel</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="uploadMediaToPublicFlyers()">Publicar en página principal</button>
         </div>
 
         <div id="workerPhotosGallery" class="flyer-gallery" style="margin-top:14px; margin-bottom:0;"></div>
+
+        <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
+
+        <h3 style="margin-bottom:8px;">Modificar estructura de la página (ocultar, sacar, borrar, duplicar, ordenar o crear nuevos)</h3>
+        <p style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">
+          Cada usuario puede borrar los bloques que creó, duplicar, ocultar/mostrar o reordenar bloques creados, y los roles de gestión/administración también pueden borrar cualquiera.
+        </p>
+        <div class="form-grid">
+          <div>
+            <label>Etiqueta del nuevo bloque</label>
+            <input type="text" id="newBlockTag" placeholder="Ej. Novedad / Promo" />
+          </div>
+          <div>
+            <label>Título del nuevo bloque *</label>
+            <input type="text" id="newBlockTitle" placeholder="Ej. Financiación Especial" />
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <label>Texto o contenido del nuevo bloque *</label>
+            <textarea id="newBlockText" placeholder="Escribí el contenido que querés mostrar en la página..."></textarea>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+          <button type="button" class="btn btn-dark btn-sm" onclick="createCustomPageBlock()">+ Crear nuevo bloque en la página</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="restoreDefaultStructure()">Restaurar estructura base</button>
+        </div>
+        <div id="pageStructureManagerList"></div>
 
         <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
 
@@ -701,22 +999,49 @@
         </div>
         <button type="button" class="btn btn-dark btn-sm" onclick="createPollFromPanel()">Publicar encuesta</button>
         <div id="panelPollsManager" style="margin-top:12px;"></div>
+
+        <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
+
+        <h3 style="margin-bottom:8px;">Respaldo de datos (Exportar / Importar JSON y CSV)</h3>
+        <p style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">
+          Descargá una copia de seguridad en formato JSON, exportá la planilla activa a CSV o cargá un archivo JSON guardado previamente.
+        </p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <button type="button" class="btn btn-dark btn-sm" onclick="exportBackupJson()">Exportar respaldo (.json)</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="exportActiveSheetCsv()">Exportar planilla (.csv)</button>
+          <label class="btn btn-ghost btn-sm" style="margin:0; cursor:pointer;">
+            Importar respaldo (.json)
+            <input type="file" id="importBackupFileInput" accept=".json,application/json" style="display:none;" onchange="importBackupJson(event)" />
+          </label>
+        </div>
       </div>
 
-      <!-- CHAT PRIVADO DEL TRABAJADOR (SOLO ÉL Y EL ADMINISTRADOR TOTAL PUEDEN VERLO) -->
-      <div id="workerPrivateChatCard" class="card" style="margin-bottom:20px; background:#f8fafc; display:none;">
-        <h3>Mi chat privado</h3>
-        <p style="font-size:0.82rem; color:var(--muted); margin-bottom:8px;">Conversación privada de tu cuenta (ningún otro compañero, Encargado o Administrador General puede verla).</p>
+      <div id="workerPrivateChatCard" class="card" style="margin-bottom:20px; background:var(--bg); display:none;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+          <h3>Chat privado con compañeros de trabajo</h3>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="jumpToSection('teamChatSection')">Ir al Chat Grupal</button>
+        </div>
+        <p style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">Elegí un trabajador de la lista o del selector para chatear en privado. Es privado para todos menos para el Administrador Total.</p>
+        <div id="workerPeerPickerList" class="worker-picker-list"></div>
+        <div style="margin-bottom:10px;">
+          <label>Seleccionar compañero (Nombre o Número)</label>
+          <select id="workerPeerSelect" onchange="onChangeWorkerPeer()"></select>
+        </div>
         <div class="chat-box" style="margin-top:6px;">
           <div id="workerPrivateMessagesList" class="chat-messages"></div>
           <form id="workerPrivateChatForm" class="chat-form">
-            <input type="text" id="workerPrivateChatInput" required placeholder="Escribí un mensaje en tu chat privado..." />
+            <input type="text" id="workerPrivateChatInput" required placeholder="Escribí un mensaje privado..." />
             <button type="submit" class="btn btn-dark btn-sm">Enviar</button>
           </form>
         </div>
       </div>
 
-      <h3 style="margin-bottom:10px; color:var(--primary-dark);">Agregar cliente a mi listado ampliable</h3>
+      <div class="sheet-switch-bar">
+        <button type="button" id="tabSheetLoans" class="sheet-tab-btn active" onclick="switchActiveSheetCategory('loans')">Planilla de Préstamos</button>
+        <button type="button" id="tabSheetPrizes" class="sheet-tab-btn" onclick="switchActiveSheetCategory('prizes')">Clientes de Premios</button>
+      </div>
+
+      <h3 id="personalFormHeading" style="margin-bottom:10px; color:var(--primary);">Agregar cliente a Planilla de Préstamos</h3>
       <form id="personalClientForm">
         <div class="form-grid">
           <div>
@@ -736,12 +1061,20 @@
             <input type="date" id="pcDate" required />
           </div>
           <div>
-            <label>Producto *</label>
+            <label id="pcProductLabel">Producto / Plan *</label>
             <input type="text" id="pcProduct" required placeholder="Ej. Préstamo Hogar Ágil / Heladera" />
           </div>
           <div>
-            <label>Beneficio adquirido *</label>
-            <input type="text" id="pcBenefit" required placeholder="Ej. Bonificación cuota / Participación campaña" />
+            <label id="pcBenefitLabel">Beneficio / Premio *</label>
+            <input type="text" id="pcBenefit" required placeholder="Ej. Bonificación cuota / Premio mensual" />
+          </div>
+          <div>
+            <label>Monto / Cuota (opcional)</label>
+            <input type="text" id="pcAmount" placeholder="Ej. $120.000 / 6 cuotas" />
+          </div>
+          <div>
+            <label>Próximo contacto (opcional)</label>
+            <input type="date" id="pcFollowUp" />
           </div>
           <div>
             <label>Estado</label>
@@ -759,39 +1092,66 @@
             <input type="text" id="pcNotes" placeholder="Detalle o comentario adicional" />
           </div>
         </div>
-        <button type="submit" class="btn btn-dark">Agregar cliente a mi listado</button>
+        <button type="submit" id="personalClientSubmitBtn" class="btn btn-dark">Agregar a Planilla de Préstamos</button>
       </form>
 
-      <h3 style="margin:22px 0 8px; color:var(--primary-dark);">Mi listado de clientes ampliable automático</h3>
-      <p style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">Tocá cualquier cliente para ampliar o contraer toda su ficha completa y cambiar su estado (Aprobado, Venta, Entregado, En observación, Pendiente, Rechazado).</p>
+      <h3 id="personalListHeading" style="margin:22px 0 8px; color:var(--primary);">Lista con búsqueda automática — Planilla de Préstamos</h3>
+      <p style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">Escribí DNI o nombre para buscar y ampliar automáticamente, o tocá cualquier cliente para abrir su ficha completa.</p>
       <div class="search-box">
-        <label for="personalSearch">Buscador rápido por Nombre y apellido, DNI, Teléfono, Fecha, Producto, Beneficio o Estado</label>
-        <input type="text" id="personalSearch" placeholder="Escribí para buscar y ampliar automáticamente..." oninput="onSearchAutoExpand('personalSearch', 'personal')" />
+        <label for="personalSearch">Buscador automático por DNI o Nombre y filtro por estado</label>
+        <div class="filter-row">
+          <input type="text" id="personalSearch" placeholder="Buscar por DNI o nombre..." oninput="onSearchAutoExpand('personalSearch', 'personal')" />
+          <select id="personalStatusFilter" onchange="renderPersonalSheet()">
+            <option value="ALL">Todos los estados</option>
+            <option value="Aprobado">Aprobado</option>
+            <option value="Venta">Venta</option>
+            <option value="Entregado">Entregado</option>
+            <option value="En observación">En observación</option>
+            <option value="Pendiente">Pendiente</option>
+            <option value="Rechazado">Rechazado</option>
+          </select>
+          <select id="personalFollowUpFilter" onchange="renderPersonalSheet()">
+            <option value="ALL">Todos los contactos</option>
+            <option value="TODAY_OR_OVERDUE">Contacto hoy o vencido</option>
+          </select>
+        </div>
       </div>
 
       <div id="personalExpandableList" class="expandable-clients-list"></div>
     </section>
 
-    <!-- PANEL COMPARTIDO SOLO ENTRE ADMINISTRADOR GENERAL Y ENCARGADO (MISMOS ACCESOS ENTRE SÍ, SIN VER CUENTA NI PANEL DEL ADMIN TOTAL) -->
     <section id="managerPanel" class="panel-box">
       <div class="panel-header">
         <div>
           <span class="role-pill" id="opsPanelRoleBadge" style="background:#fef3c7; color:#92400e;">Panel Compartido · Admin General y Encargado</span>
-          <h2 style="margin-top:6px;">Gestión Compartida: Encargado y Administrador General</h2>
-          <p style="font-size:0.85rem; color:var(--muted);">Mismos accesos compartidos entre Administrador General y Encargado sobre estos mismos, página principal, trabajadores, clientes y beneficios.</p>
+          <h2 style="margin-top:6px;">Gestión Compartida: Encargado y Admin Principal</h2>
+          <p style="font-size:0.85rem; color:var(--muted);">Estado en línea del equipo, página principal, trabajadores, planillas de Préstamos y Clientes de Premios, y beneficios.</p>
         </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-dark btn-sm" onclick="jumpToSection('teamChatSection')">Chat Grupal</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:20px; background:var(--bg); padding:14px;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+          <strong>Estado en tiempo real de los empleados en la página</strong>
+          <span style="font-size:0.78rem; color:var(--muted);">
+            <span class="live-dot online" style="vertical-align:middle;"></span> Activo en la página ·
+            <span class="live-dot offline" style="vertical-align:middle;"></span> Sin actividad
+          </span>
+        </div>
+        <div id="managerLiveEmployeesStrip" class="ranks-grid"></div>
       </div>
 
       <div class="stats-grid" id="managerStats"></div>
 
-      <!-- ACCESOS COMPARTIDOS ENTRE ADMINISTRADOR GENERAL Y ENCARGADO -->
-      <div class="card" style="margin-bottom:20px; background:#f8fafc;">
-        <h3>Accesos compartidos: Administrador General y Encargado</h3>
+      <div class="card" style="margin-bottom:20px; background:var(--bg);">
+        <h3>Accesos compartidos: Admin Principal y Encargado</h3>
         <div id="sharedLeadPeersList" style="margin-top:10px;"></div>
       </div>
 
-      <div class="card" style="margin-bottom:20px; background:#f8fafc;">
-        <h3>Página Principal y Flyers</h3>
+      <div class="card" style="margin-bottom:20px; background:var(--bg);">
+        <h3>Página Principal, Flyers y Videos</h3>
         <div class="form-grid" style="margin-top:10px;">
           <div>
             <label>Número de WhatsApp en Página Principal (+549370...)</label>
@@ -806,26 +1166,34 @@
             <textarea id="opsHeroSubtitle"></textarea>
           </div>
           <div>
-            <label>Subir foto o flyer a la página principal</label>
-            <input type="file" id="opsFlyerFile" accept="image/*" />
+            <label>Subir foto, video o flyer a la página principal</label>
+            <input type="file" id="opsFlyerFile" accept="image/*,video/*" />
           </div>
           <div>
-            <label>Epígrafe del flyer</label>
+            <label>Enlace de video opcional (URL)</label>
+            <input type="url" id="opsVideoUrl" placeholder="https://..." />
+          </div>
+          <div>
+            <label>Epígrafe del flyer / video</label>
             <input type="text" id="opsFlyerCaption" placeholder="Ej. Promo especial del mes" />
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <label>Escribir texto / mensaje junto al flyer o video</label>
+            <textarea id="opsFlyerText" placeholder="Escribí el texto que acompaña a la foto o video..."></textarea>
           </div>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button type="button" class="btn btn-dark btn-sm" onclick="saveMainPageFromOps()">Guardar página principal</button>
-          <button type="button" class="btn btn-primary btn-sm" onclick="publishFlyerFromOps()">Subir flyer</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="publishFlyerFromOps()">Subir flyer / video</button>
         </div>
       </div>
 
-      <div class="card" style="margin-bottom:20px; background:#f8fafc;">
+      <div class="card" style="margin-bottom:20px; background:var(--bg);">
         <h3>Trabajadores (editar datos o dar de baja / reactivar)</h3>
         <div id="opsWorkersEditorList" style="margin-top:10px;"></div>
       </div>
 
-      <div class="card" style="margin-bottom:20px; background:#f8fafc;">
+      <div class="card" style="margin-bottom:20px; background:var(--bg);">
         <h3>Campaña de Beneficios Vigente</h3>
         <div class="form-grid" style="margin-top:10px;">
           <div>
@@ -848,35 +1216,67 @@
         <button type="button" class="btn btn-dark btn-sm" onclick="saveBenefitFromManager()">Guardar campaña</button>
       </div>
 
-      <h3 style="margin-bottom:8px; color:var(--primary-dark);">Listado ampliable automático de clientes del equipo</h3>
+      <h3 style="margin-bottom:8px; color:var(--primary);">Planillas del equipo — Préstamos y Clientes de Premios</h3>
       <div class="search-box">
-        <label for="managerSearch">Buscador rápido por Nombre y apellido, DNI, Teléfono, Fecha, Producto, Beneficio o Estado</label>
-        <input type="text" id="managerSearch" placeholder="Buscar cliente..." oninput="onSearchAutoExpand('managerSearch', 'manager')" />
+        <label for="managerSearch">Buscador automático por DNI o Nombre, Planilla y Estado</label>
+        <div class="filter-row">
+          <input type="text" id="managerSearch" placeholder="Buscar por DNI o nombre..." oninput="onSearchAutoExpand('managerSearch', 'manager')" />
+          <select id="managerSheetFilter" onchange="renderManagerPanel()">
+            <option value="ALL">Ambas planillas (Préstamos y Premios)</option>
+            <option value="loans">Planilla de Préstamos</option>
+            <option value="prizes">Clientes de Premios</option>
+          </select>
+          <select id="managerStatusFilter" onchange="renderManagerPanel()">
+            <option value="ALL">Todos los estados</option>
+            <option value="Aprobado">Aprobado</option>
+            <option value="Venta">Venta</option>
+            <option value="Entregado">Entregado</option>
+            <option value="En observación">En observación</option>
+            <option value="Pendiente">Pendiente</option>
+            <option value="Rechazado">Rechazado</option>
+          </select>
+        </div>
       </div>
 
       <div id="managerExpandableList" class="expandable-clients-list"></div>
     </section>
 
-    <!-- PANEL ADMINISTRADOR TOTAL (SOLO PARA VOS, OCULTO A TODOS LOS DEMÁS) -->
     <section id="rootAccessPanel" class="panel-box">
       <div class="panel-header">
         <div>
           <span class="role-pill" style="background:#0f172a; color:#fff;">Administrador Total</span>
           <h2 style="margin-top:6px;">Control Total Privado</h2>
-          <p style="font-size:0.85rem; color:var(--muted);">Acceso exclusivo y oculto: clientes, bajas/altas, WhatsApp, y vista completa de las conversaciones privadas de todos los trabajadores.</p>
+          <p style="font-size:0.85rem; color:var(--muted);">Actividad en tiempo real, todos los paneles en línea, chats grupal y privado, planillas de Préstamos y Clientes de Premios.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-dark btn-sm" onclick="jumpToSection('teamChatSection')">Chat Grupal</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="jumpToSection('rootPrivateChatsCard')">Chats Privados</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="jumpToSection('rootLivePanelsCard')">Paneles en Línea</button>
         </div>
       </div>
 
       <div class="stats-grid" id="rootStats"></div>
 
-      <div class="card" style="margin-bottom:20px; background:#f8fafc;">
-        <h3>Conversaciones privadas de todos los trabajadores (vista exclusiva Administrador Total)</h3>
-        <p style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">Solo vos podés leer todas las conversaciones privadas de cada trabajador.</p>
+      <div id="rootLivePanelsCard" class="card" style="margin-bottom:20px; background:var(--bg);">
+        <h3>Todos los paneles del equipo en línea en tu panel (tiempo real)</h3>
+        <p style="font-size:0.82rem; color:var(--muted); margin-bottom:6px;">Indicador de dos colores para ver quiénes están activos en la página en tiempo real, su última actividad y acceso rápido.</p>
+        <div id="rootLivePanelsGrid" class="live-panels-grid"></div>
+      </div>
+
+      <div id="rootPrivateChatsCard" class="card" style="margin-bottom:20px; background:var(--bg);">
+        <h3>Chats privados y comunicación directa con trabajadores (vista Administrador Total)</h3>
+        <p style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">Seleccioná un trabajador para chatear o revisá todas las conversaciones privadas entre trabajadores.</p>
+        <div id="rootWorkerQuickList" class="worker-picker-list"></div>
+        <form id="rootDirectWorkerChatForm" class="chat-form" style="margin-bottom:14px;">
+          <select id="rootDirectWorkerSelect" style="max-width:260px;"></select>
+          <input type="text" id="rootDirectWorkerChatInput" required placeholder="Escribí un mensaje para el chat privado del trabajador..." />
+          <button type="submit" class="btn btn-dark btn-sm">Enviar al chat privado</button>
+        </form>
         <div id="rootAllWorkerChatsBox"></div>
       </div>
 
-      <div class="card" style="margin-bottom:20px; background:#f8fafc;">
-        <h3>WhatsApp de los Trabajadores (+549370...)</h3>
+      <div class="card" style="margin-bottom:20px; background:var(--bg);">
+        <h3>WhatsApp / Números de los Trabajadores (+549370...)</h3>
         <div class="form-grid" style="margin-top:10px;">
           <div>
             <label>WhatsApp Trabajador 1 (+549370...)</label>
@@ -898,18 +1298,21 @@
         <button type="button" class="btn btn-dark btn-sm" onclick="saveNumbersFromRoot()">Guardar números de trabajadores</button>
       </div>
 
-      <div class="card" style="margin-bottom:20px; background:#f8fafc;">
+      <div class="card" style="margin-bottom:20px; background:var(--bg);">
         <h3>Equipo: Admin Principal, Encargado y Trabajadores (Dar de baja / Activar)</h3>
         <div class="table-wrap" style="margin-top:10px;">
           <table>
             <thead>
               <tr>
                 <th>#</th>
+                <th>Estado en línea</th>
                 <th>Puesto</th>
                 <th>Nombre</th>
                 <th>Usuario</th>
                 <th>Contraseña</th>
-                <th>WhatsApp</th>
+                <th>WhatsApp / Número</th>
+                <th>Enlace 1</th>
+                <th>Enlace 2</th>
                 <th>Estado cuenta</th>
                 <th>Baja / Activar</th>
               </tr>
@@ -919,22 +1322,41 @@
         </div>
       </div>
 
-      <h3 style="margin-bottom:8px; color:var(--primary-dark);">Listado total ampliable automático de clientes</h3>
+      <h3 style="margin-bottom:8px; color:var(--primary);">Planillas totales — Préstamos y Clientes de Premios</h3>
       <div class="search-box">
-        <label for="rootSearch">Buscador rápido por Nombre y apellido, DNI, Teléfono, Fecha, Producto, Beneficio, Estado o Responsable</label>
-        <input type="text" id="rootSearch" placeholder="Escribí para buscar y ampliar automáticamente..." oninput="onSearchAutoExpand('rootSearch', 'root')" />
+        <label for="rootSearch">Buscador automático por DNI o Nombre, Planilla y Estado</label>
+        <div class="filter-row">
+          <input type="text" id="rootSearch" placeholder="Buscar por DNI o nombre..." oninput="onSearchAutoExpand('rootSearch', 'root')" />
+          <select id="rootSheetFilter" onchange="renderRootPanel()">
+            <option value="ALL">Ambas planillas (Préstamos y Premios)</option>
+            <option value="loans">Planilla de Préstamos</option>
+            <option value="prizes">Clientes de Premios</option>
+          </select>
+          <select id="rootStatusFilter" onchange="renderRootPanel()">
+            <option value="ALL">Todos los estados</option>
+            <option value="Aprobado">Aprobado</option>
+            <option value="Venta">Venta</option>
+            <option value="Entregado">Entregado</option>
+            <option value="En observación">En observación</option>
+            <option value="Pendiente">Pendiente</option>
+            <option value="Rechazado">Rechazado</option>
+          </select>
+        </div>
       </div>
 
       <div id="rootExpandableList" class="expandable-clients-list"></div>
     </section>
 
-    <!-- CHAT GRUPAL LIBRE ENTRE TODOS LOS INTEGRANTES -->
     <section id="teamChatSection" class="panel-box">
       <div class="panel-header">
         <div>
           <span class="role-pill" style="background:#dcfce7; color:#15803d;">Chat de Grupo Libre</span>
           <h2 style="margin-top:6px;">Chat General del Equipo</h2>
           <p style="font-size:0.85rem; color:var(--muted);">Comunicación grupal abierta y libre entre todos los integrantes activos.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="jumpToPrivateChat()">Ir a Chat Privado</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="jumpToSection('personalSheetPanel')">Volver a Mi Panel</button>
         </div>
       </div>
 
@@ -948,7 +1370,6 @@
     </section>
   </main>
 
-  <!-- MODAL CREAR USUARIO VISIBLE PARA EL EQUIPO (SIN MOSTRAR NI CREAR CUENTA DEL ADMIN TOTAL) -->
   <div id="createTeamUserModal" class="modal-backdrop">
     <div class="modal">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
@@ -979,9 +1400,17 @@
           <label>Contraseña *</label>
           <input type="text" id="newTeamUserPass" required placeholder="Ej. 1234" />
         </div>
-        <div style="margin-bottom:14px;">
-          <label>WhatsApp (+549370...)</label>
+        <div style="margin-bottom:10px;">
+          <label>WhatsApp / Número (+549370...)</label>
           <input type="text" id="newTeamUserWa" value="+549370" placeholder="+549370" />
+        </div>
+        <div style="margin-bottom:10px;">
+          <label>Enlace 1 en panel del equipo (URL)</label>
+          <input type="url" id="newTeamUserFinanceUrl" value="https://share.google/JsYh8TR2W8Gqy5fQm" placeholder="https://..." />
+        </div>
+        <div style="margin-bottom:14px;">
+          <label>Enlace 2 en panel del equipo (URL)</label>
+          <input type="url" id="newTeamUserPortalUrl" value="https://bit.ly/PortalDirecto" placeholder="https://..." />
         </div>
         <button type="submit" class="btn btn-dark" style="width:100%;">Crear usuario visible</button>
       </form>
@@ -990,13 +1419,19 @@
 
   <div id="loginModal" class="modal-backdrop">
     <div class="modal">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h3>Ingresar al sistema</h3>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 id="loginModalTitle">Ingresar al sistema</h3>
         <button class="btn btn-ghost btn-sm" onclick="closeLogin()">✕</button>
       </div>
-      <p style="font-size:0.84rem; color:var(--muted); margin-bottom:14px;">
-        Ingresá con tu usuario y contraseña (sin autorización previa):
+      <p id="loginModalSubtitle" style="font-size:0.84rem; color:var(--muted); margin-bottom:12px;">
+        Ingresá con tu usuario y contraseña o creá/configurá el acceso para este puesto:
       </p>
+
+      <div class="mode-tabs">
+        <button type="button" id="tabModeLogin" class="mode-tab active" onclick="switchAuthModalMode('login')">Ingresar</button>
+        <button type="button" id="tabModeSetup" class="mode-tab" onclick="switchAuthModalMode('setup')">Crear / Configurar clave</button>
+      </div>
+
       <form id="loginForm">
         <div style="margin-bottom:10px;">
           <label>Usuario</label>
@@ -1008,6 +1443,30 @@
         </div>
         <button type="submit" class="btn btn-dark" style="width:100%;">Entrar</button>
       </form>
+
+      <form id="quickSetupUserForm" style="display:none;">
+        <div style="margin-bottom:10px;">
+          <label>Puesto / Perfil seleccionado</label>
+          <select id="setupTargetSlot" onchange="onChangeSetupTargetSlot()"></select>
+        </div>
+        <div style="margin-bottom:10px;">
+          <label>Nombre visible *</label>
+          <input type="text" id="setupUserName" required placeholder="Ej. Trabajador 1" />
+        </div>
+        <div style="margin-bottom:10px;">
+          <label>Usuario *</label>
+          <input type="text" id="setupUserLogin" required placeholder="Ej. trabajador1" />
+        </div>
+        <div style="margin-bottom:10px;">
+          <label>Contraseña *</label>
+          <input type="text" id="setupUserPass" required placeholder="Creá tu contraseña" />
+        </div>
+        <div style="margin-bottom:14px;">
+          <label>WhatsApp / Número (+549370...)</label>
+          <input type="text" id="setupUserWa" value="+549370" placeholder="+549370" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Guardar usuario y entrar al panel</button>
+      </form>
     </div>
   </div>
 
@@ -1016,9 +1475,29 @@
   </footer>
 
   <script>
-    const STORAGE_KEY = "tecno_hogar_state_v16";
+    const STORAGE_KEY = "tecno_hogar_state_v30";
+    const SESSION_KEY = "tecno_hogar_session_v30";
+    const LEGACY_KEYS = ["tecno_hogar_state_v28", "tecno_hogar_state_v27", "tecno_hogar_state_v26", "tecno_hogar_state_v25", "tecno_hogar_state_v24", "tecno_hogar_state_v23", "tecno_hogar_state_v22", "tecno_hogar_state_v21", "tecno_hogar_state_v20", "tecno_hogar_state_v19", "tecno_hogar_state_v18", "tecno_hogar_state_v17", "tecno_hogar_state_v16"];
     const BASE_WA_PREFIX = "+549370";
-    const WORKER_SLOTS = ["v1", "v2", "v3", "v4"];
+    const DEFAULT_FINANCE_URL = "https://share.google/JsYh8TR2W8Gqy5fQm";
+    const DEFAULT_PORTAL_URL = "https://bit.ly/PortalDirecto";
+    const MAX_UPLOAD_BYTES = 6 * 1024 * 1024;
+    const ONLINE_WINDOW_MS = 5 * 60 * 1000;
+    const DEFAULT_THEME = {
+      bg: "#f4f6fb",
+      primary: "#0f3d7c",
+      surface: "#ffffff",
+      text: "#0f172a",
+      bgImage: ""
+    };
+    const DEFAULT_HIDDEN_SECTIONS = {
+      acceso: false,
+      teamRanksStrip: false,
+      flyersSection: false,
+      pollsPublicSection: false,
+      planes: false,
+      beneficios: false
+    };
     const SHARED_LEAD_SLOTS = ["admingen", "encargado"];
     const CLIENT_STATUSES = ["Aprobado", "Venta", "Entregado", "En observación", "Pendiente", "Rechazado"];
 
@@ -1026,10 +1505,41 @@
       return new Date().toISOString().slice(0, 10);
     }
 
+    function getNowStamp() {
+      return new Date().toLocaleString("es-AR", {
+        day: "2-digit",
+        month: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function escapeHtmlAttr(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function formatAuditStamp(createdBy, createdAt, updatedBy, updatedAt) {
+      const parts = [];
+      if (createdBy) {
+        parts.push(`Publicado por ${createdBy}${createdAt ? ` · ${createdAt}` : ""}`);
+      }
+      if (updatedBy && (updatedAt !== createdAt || updatedBy !== createdBy)) {
+        parts.push(`Editado por ${updatedBy}${updatedAt ? ` · ${updatedAt}` : ""}`);
+      }
+      return parts.join(" | ");
+    }
+
     const DEFAULT_STATE = {
       generalWa: "+549370",
       heroTitle: "Tu préstamo al alcance y beneficios exclusivos en Tecno Hogar",
       heroSubtitle: "Financiación pensada para tu hogar y tu proyecto, con planes claros y participación automática en campañas de beneficios y adjudicaciones para clientes activos.",
+      hiddenSections: { ...DEFAULT_HIDDEN_SECTIONS },
+      customBlocks: [],
       flyers: [],
       polls: [],
       messages: [
@@ -1041,12 +1551,7 @@
           time: "Hoy"
         }
       ],
-      workerPrivateChats: {
-        v1: [],
-        v2: [],
-        v3: [],
-        v4: []
-      },
+      workerPrivateChats: {},
       users: {
         ricky: {
           username: "ricky",
@@ -1054,10 +1559,15 @@
           role: "admin_total",
           name: "Ramos William",
           wa: "+549370",
+          financeUrl: DEFAULT_FINANCE_URL,
+          portalUrl: DEFAULT_PORTAL_URL,
           bio: "",
           photos: [],
+          theme: { ...DEFAULT_THEME },
           active: true,
-          hiddenFromTeam: true
+          hiddenFromTeam: true,
+          lastSeenAt: 0,
+          lastSeenLabel: ""
         },
         admingen: {
           username: "admingeneral",
@@ -1065,10 +1575,15 @@
           role: "admin_general",
           name: "Admin Principal",
           wa: "+549370",
+          financeUrl: DEFAULT_FINANCE_URL,
+          portalUrl: DEFAULT_PORTAL_URL,
           bio: "",
           photos: [],
+          theme: { ...DEFAULT_THEME },
           active: true,
-          hiddenFromTeam: false
+          hiddenFromTeam: false,
+          lastSeenAt: 0,
+          lastSeenLabel: ""
         },
         encargado: {
           username: "encargado",
@@ -1076,10 +1591,15 @@
           role: "manager",
           name: "Encargado",
           wa: "+549370",
+          financeUrl: DEFAULT_FINANCE_URL,
+          portalUrl: DEFAULT_PORTAL_URL,
           bio: "",
           photos: [],
+          theme: { ...DEFAULT_THEME },
           active: true,
-          hiddenFromTeam: false
+          hiddenFromTeam: false,
+          lastSeenAt: 0,
+          lastSeenLabel: ""
         },
         v1: {
           username: "trabajador1",
@@ -1087,10 +1607,15 @@
           role: "worker",
           name: "Trabajador 1",
           wa: "+549370",
+          financeUrl: DEFAULT_FINANCE_URL,
+          portalUrl: DEFAULT_PORTAL_URL,
           bio: "Atención directa de préstamos y beneficios Tecno Hogar.",
           photos: [],
+          theme: { ...DEFAULT_THEME },
           active: true,
-          hiddenFromTeam: false
+          hiddenFromTeam: false,
+          lastSeenAt: 0,
+          lastSeenLabel: ""
         },
         v2: {
           username: "trabajador2",
@@ -1098,10 +1623,15 @@
           role: "worker",
           name: "Trabajador 2",
           wa: "+549370",
+          financeUrl: DEFAULT_FINANCE_URL,
+          portalUrl: DEFAULT_PORTAL_URL,
           bio: "Atención directa de préstamos y beneficios Tecno Hogar.",
           photos: [],
+          theme: { ...DEFAULT_THEME },
           active: true,
-          hiddenFromTeam: false
+          hiddenFromTeam: false,
+          lastSeenAt: 0,
+          lastSeenLabel: ""
         },
         v3: {
           username: "trabajador3",
@@ -1109,10 +1639,15 @@
           role: "worker",
           name: "Trabajador 3",
           wa: "+549370",
+          financeUrl: DEFAULT_FINANCE_URL,
+          portalUrl: DEFAULT_PORTAL_URL,
           bio: "Atención directa de préstamos y beneficios Tecno Hogar.",
           photos: [],
+          theme: { ...DEFAULT_THEME },
           active: true,
-          hiddenFromTeam: false
+          hiddenFromTeam: false,
+          lastSeenAt: 0,
+          lastSeenLabel: ""
         },
         v4: {
           username: "trabajador4",
@@ -1120,10 +1655,15 @@
           role: "worker",
           name: "Trabajador 4",
           wa: "+549370",
+          financeUrl: DEFAULT_FINANCE_URL,
+          portalUrl: DEFAULT_PORTAL_URL,
           bio: "Atención directa de préstamos y beneficios Tecno Hogar.",
           photos: [],
+          theme: { ...DEFAULT_THEME },
           active: true,
-          hiddenFromTeam: false
+          hiddenFromTeam: false,
+          lastSeenAt: 0,
+          lastSeenLabel: ""
         }
       },
       benefit: {
@@ -1134,21 +1674,90 @@
       clients: []
     };
 
-    let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || DEFAULT_STATE;
+    function loadMergedState() {
+      let parsed = null;
+      const currentRaw = localStorage.getItem(STORAGE_KEY);
+      if (currentRaw) {
+        parsed = JSON.parse(currentRaw);
+      } else {
+        for (const k of LEGACY_KEYS) {
+          const oldRaw = localStorage.getItem(k);
+          if (oldRaw) {
+            parsed = JSON.parse(oldRaw);
+            break;
+          }
+        }
+      }
+      if (!parsed) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+
+      const mergedUsers = { ...JSON.parse(JSON.stringify(DEFAULT_STATE.users)) };
+      if (parsed.users && typeof parsed.users === "object") {
+        Object.entries(parsed.users).forEach(([slot, uData]) => {
+          mergedUsers[slot] = {
+            ...(mergedUsers[slot] || {
+              role: "worker",
+              name: slot,
+              username: slot,
+              pass: "1234",
+              wa: BASE_WA_PREFIX,
+              financeUrl: DEFAULT_FINANCE_URL,
+              portalUrl: DEFAULT_PORTAL_URL,
+              bio: "",
+              photos: [],
+              theme: { ...DEFAULT_THEME },
+              active: true,
+              hiddenFromTeam: false,
+              lastSeenAt: 0,
+              lastSeenLabel: ""
+            }),
+            ...uData
+          };
+        });
+      }
+
+      return {
+        ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+        ...parsed,
+        hiddenSections: {
+          ...DEFAULT_HIDDEN_SECTIONS,
+          ...(parsed.hiddenSections || {})
+        },
+        customBlocks: Array.isArray(parsed.customBlocks) ? parsed.customBlocks : [],
+        users: mergedUsers,
+        benefit: {
+          ...DEFAULT_STATE.benefit,
+          ...(parsed.benefit || {})
+        }
+      };
+    }
+
+    let state = loadMergedState();
     if (!Array.isArray(state.flyers)) state.flyers = [];
     if (!Array.isArray(state.polls)) state.polls = [];
     if (!Array.isArray(state.messages)) state.messages = [];
     if (!Array.isArray(state.clients)) state.clients = [];
+    if (!Array.isArray(state.customBlocks)) state.customBlocks = [];
+    state.hiddenSections = { ...DEFAULT_HIDDEN_SECTIONS, ...(state.hiddenSections || {}) };
     if (!state.workerPrivateChats || typeof state.workerPrivateChats !== "object") {
-      state.workerPrivateChats = { v1: [], v2: [], v3: [], v4: [] };
+      state.workerPrivateChats = {};
     }
-    WORKER_SLOTS.forEach(s => {
-      if (!Array.isArray(state.workerPrivateChats[s])) state.workerPrivateChats[s] = [];
-    });
+
     Object.entries(state.users || {}).forEach(([k, u]) => {
       if (typeof u.active !== "boolean") u.active = true;
       if (!Array.isArray(u.photos)) u.photos = [];
       if (typeof u.bio !== "string") u.bio = "";
+      if (typeof u.financeUrl !== "string" || !u.financeUrl.trim()) {
+        u.financeUrl = DEFAULT_FINANCE_URL;
+      }
+      if (typeof u.portalUrl !== "string" || !u.portalUrl.trim()) {
+        u.portalUrl = DEFAULT_PORTAL_URL;
+      }
+      u.theme = { ...DEFAULT_THEME, ...(u.theme || {}) };
+      if (typeof u.lastSeenAt !== "number") u.lastSeenAt = 0;
+      if (typeof u.lastSeenLabel !== "string") u.lastSeenLabel = "";
+      if (!Array.isArray(state.workerPrivateChats[k])) {
+        state.workerPrivateChats[k] = [];
+      }
       if (k === "ricky" || u.role === "admin_total") {
         u.hiddenFromTeam = true;
       } else if (typeof u.hiddenFromTeam !== "boolean") {
@@ -1157,10 +1766,151 @@
     });
 
     let currentSlotKey = null;
+    let selectedWorkerPeerSlot = "";
+    let activeSheetCategory = "loans";
     const expandedClientIds = new Set();
 
     function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        return true;
+      } catch (err) {
+        alert("No se pudo guardar porque el navegador alcanzó su límite de espacio local. Si subiste un video o foto pesada, borrá alguno o usá un enlace de video.");
+        return false;
+      }
+    }
+
+    function persistActiveSession(slotKey) {
+      if (slotKey) {
+        localStorage.setItem(SESSION_KEY, slotKey);
+      } else {
+        localStorage.removeItem(SESSION_KEY);
+      }
+    }
+
+    function touchUserPresence(slotKey) {
+      if (!slotKey || !state.users[slotKey]) return;
+      state.users[slotKey].lastSeenAt = Date.now();
+      state.users[slotKey].lastSeenLabel = getNowStamp();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (_) {}
+    }
+
+    function isUserOnline(userObj) {
+      if (!userObj || userObj.active === false) return false;
+      if (!userObj.lastSeenAt) return false;
+      return (Date.now() - userObj.lastSeenAt) <= ONLINE_WINDOW_MS;
+    }
+
+    function renderPresencePill(userObj) {
+      const online = isUserOnline(userObj);
+      const whenTxt = userObj.lastSeenLabel ? ` · ${userObj.lastSeenLabel}` : "";
+      return `
+        <span style="display:inline-flex; align-items:center; gap:5px; font-size:0.76rem; font-weight:700; color:${online ? "#15803d" : "#b91c1c"};">
+          <span class="live-dot ${online ? "online" : "offline"}"></span>
+          ${online ? "En línea" : "Sin actividad"}${whenTxt}
+        </span>
+      `;
+    }
+
+    function renderLiveTeamActivityStrip(containerId, includeAdminTotal = false) {
+      const box = document.getElementById(containerId);
+      if (!box) return;
+      const entries = Object.entries(state.users || {}).filter(([slot, u]) => {
+        if (!includeAdminTotal && (slot === "ricky" || u.role === "admin_total")) return false;
+        return u.hiddenFromTeam !== true || includeAdminTotal;
+      });
+
+      box.innerHTML = entries.map(([slot, u]) => {
+        const online = isUserOnline(u);
+        return `
+          <div class="rank-member-chip" style="cursor:default; border-color:${online ? "#86efac" : "#fecaca"};">
+            <div>
+              <strong>${u.name}</strong>
+              <div style="font-size:0.75rem; color:var(--muted);">${getDisplayRoleLabel(u.role)}</div>
+            </div>
+            ${renderPresencePill(u)}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function jumpToSection(elementId) {
+      const el = document.getElementById(elementId);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function jumpToPrivateChat() {
+      if (!currentSlotKey || !state.users[currentSlotKey]) return;
+      const role = state.users[currentSlotKey].role;
+      if (role === "worker") {
+        jumpToSection("workerPrivateChatCard");
+      } else if (role === "admin_total") {
+        jumpToSection("rootPrivateChatsCard");
+      } else {
+        jumpToSection("teamChatSection");
+      }
+    }
+
+    function applyThemeForUser(userObj) {
+      const th = { ...DEFAULT_THEME, ...(userObj?.theme || {}) };
+      const root = document.documentElement;
+      root.style.setProperty("--bg", th.bg || DEFAULT_THEME.bg);
+      root.style.setProperty("--primary", th.primary || DEFAULT_THEME.primary);
+      root.style.setProperty("--surface", th.surface || DEFAULT_THEME.surface);
+      root.style.setProperty("--text", th.text || DEFAULT_THEME.text);
+
+      if (th.bgImage && th.bgImage.trim()) {
+        document.body.style.backgroundImage = `url("${th.bgImage.trim()}")`;
+        document.body.style.backgroundSize = "cover";
+        document.body.style.backgroundAttachment = "fixed";
+        document.body.style.backgroundPosition = "center";
+      } else {
+        document.body.style.backgroundImage = "none";
+      }
+    }
+
+    function resetThemeColors() {
+      if (!currentSlotKey || !state.users[currentSlotKey]) return;
+      touchUserPresence(currentSlotKey);
+      state.users[currentSlotKey].theme = { ...DEFAULT_THEME };
+      if (!saveState()) return;
+      applyThemeForUser(state.users[currentSlotKey]);
+      renderPersonalSheet();
+      alert("Colores y fondo restaurados.");
+    }
+
+    function normalizeFinanceUrl(rawUrl, fallback = DEFAULT_FINANCE_URL) {
+      const trimmed = (rawUrl || "").trim();
+      if (!trimmed) return fallback;
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      return `https://${trimmed}`;
+    }
+
+    function syncPanelLinks(financeUrl, portalUrl) {
+      const finUrl = normalizeFinanceUrl(financeUrl, DEFAULT_FINANCE_URL);
+      const porUrl = normalizeFinanceUrl(portalUrl, DEFAULT_PORTAL_URL);
+
+      document.getElementById("openMyFinanceBtn").href = finUrl;
+      document.getElementById("openMyPortalBtn").href = porUrl;
+      document.getElementById("embedFinanceExternalLink").href = finUrl;
+      document.getElementById("embedPortalExternalLink").href = porUrl;
+
+      const finFrame = document.getElementById("panelFinanceIframe");
+      const porFrame = document.getElementById("panelPortalIframe");
+      if (finFrame.src !== finUrl) finFrame.src = finUrl;
+      if (porFrame.src !== porUrl) porFrame.src = porUrl;
+    }
+
+    function initEmbeddedLinksInPanels() {
+      const activeUser = currentSlotKey ? state.users[currentSlotKey] : null;
+      syncPanelLinks(
+        activeUser?.financeUrl || DEFAULT_FINANCE_URL,
+        activeUser?.portalUrl || DEFAULT_PORTAL_URL
+      );
     }
 
     function normalizeWaInput(rawVal) {
@@ -1212,6 +1962,14 @@
         .filter(([slotKey, u]) => slotKey !== "ricky" && u.role !== "admin_total" && u.hiddenFromTeam !== true);
     }
 
+    function getUserPhotoPreview(userObj) {
+      if (Array.isArray(userObj?.photos)) {
+        const firstImg = userObj.photos.find(p => p && p.imageData && !String(p.imageData).startsWith("data:video/"));
+        if (firstImg) return firstImg.imageData;
+      }
+      return "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#e2e8f0"/><circle cx="32" cy="24" r="11" fill="#64748b"/><path d="M12 56c2-11 11-17 20-17s18 6 20 17" fill="#64748b"/></svg>`);
+    }
+
     function renderTeamRanksStrip() {
       const grid = document.getElementById("teamRanksGrid");
       if (!grid) return;
@@ -1242,13 +2000,23 @@
             ${members.length
               ? members.map(([slotKey, u]) => {
                   const isActive = u.active !== false;
+                  const online = isUserOnline(u);
+                  const photoSrc = getUserPhotoPreview(u);
                   return `
-                    <div class="rank-member-chip">
-                      <div>
-                        <strong>${u.name}</strong>
-                        <div style="font-size:0.75rem; color:var(--muted);">@${u.username || slotKey}</div>
+                    <div class="rank-member-chip" onclick="openLoginModalForSlot('${slotKey}', 'login')" title="Tocá para ingresar o configurar usuario">
+                      <div class="rank-member-left">
+                        <img class="rank-photo-thumb" src="${photoSrc}" alt="${u.name}" />
+                        <div>
+                          <div style="display:flex; align-items:center; gap:6px;">
+                            <span class="live-dot ${online ? "online" : "offline"}"></span>
+                            <strong>${u.name}</strong>
+                          </div>
+                          <div style="font-size:0.75rem; color:var(--muted);">@${u.username || slotKey}</div>
+                        </div>
                       </div>
-                      <span class="status-badge ${isActive ? "st-aprobado" : "st-rechazado"}">${isActive ? "Activo" : "Baja"}</span>
+                      <div class="rank-member-actions">
+                        <span class="status-badge ${isActive ? "st-aprobado" : "st-rechazado"}">${isActive ? "Entrar" : "Baja"}</span>
+                      </div>
                     </div>
                   `;
                 }).join("")
@@ -1274,6 +2042,8 @@
       const username = document.getElementById("newTeamUserLogin").value.trim().toLowerCase();
       const pass = document.getElementById("newTeamUserPass").value;
       const wa = normalizeWaInput(document.getElementById("newTeamUserWa").value);
+      const financeUrl = normalizeFinanceUrl(document.getElementById("newTeamUserFinanceUrl").value, DEFAULT_FINANCE_URL);
+      const portalUrl = normalizeFinanceUrl(document.getElementById("newTeamUserPortalUrl").value, DEFAULT_PORTAL_URL);
 
       if (!name || !username || !pass) {
         alert("Completá nombre, usuario y contraseña.");
@@ -1298,22 +2068,119 @@
         role,
         name,
         wa,
+        financeUrl,
+        portalUrl,
         bio: "Atención directa de préstamos y beneficios Tecno Hogar.",
         photos: [],
+        theme: { ...DEFAULT_THEME },
         active: true,
-        hiddenFromTeam: false
+        hiddenFromTeam: false,
+        lastSeenAt: 0,
+        lastSeenLabel: ""
       };
-      if (role === "worker") {
-        state.workerPrivateChats[newSlot] = [];
-      }
+      state.workerPrivateChats[newSlot] = [];
 
-      saveState();
+      if (!saveState()) return;
       e.target.reset();
       document.getElementById("newTeamUserWa").value = BASE_WA_PREFIX;
+      document.getElementById("newTeamUserFinanceUrl").value = DEFAULT_FINANCE_URL;
+      document.getElementById("newTeamUserPortalUrl").value = DEFAULT_PORTAL_URL;
       closeCreateTeamUserModal();
       renderTeamRanksStrip();
       renderPanels();
       alert(`Usuario "${username}" creado y visible para todo el equipo.`);
+    };
+
+    function switchAuthModalMode(mode) {
+      const isLogin = mode === "login";
+      document.getElementById("tabModeLogin").classList.toggle("active", isLogin);
+      document.getElementById("tabModeSetup").classList.toggle("active", !isLogin);
+      document.getElementById("loginForm").style.display = isLogin ? "block" : "none";
+      document.getElementById("quickSetupUserForm").style.display = isLogin ? "none" : "block";
+    }
+
+    function populateSetupTargetSelect(selectedSlot = "") {
+      const sel = document.getElementById("setupTargetSlot");
+      const teamEntries = getVisibleTeamEntries();
+      const chosen = teamEntries.some(([k]) => k === selectedSlot) ? selectedSlot : (teamEntries[0]?.[0] || "v1");
+      sel.innerHTML = teamEntries.map(([k, u]) => `
+        <option value="${k}" ${k === chosen ? "selected" : ""}>${getRankLabelForDisplay(u.role)} — ${u.name}</option>
+      `).join("");
+      onChangeSetupTargetSlot();
+    }
+
+    function onChangeSetupTargetSlot() {
+      const slot = document.getElementById("setupTargetSlot").value;
+      const u = state.users[slot];
+      if (!u) return;
+      document.getElementById("setupUserName").value = u.name || "";
+      document.getElementById("setupUserLogin").value = u.username || slot;
+      document.getElementById("setupUserPass").value = u.pass || "";
+      document.getElementById("setupUserWa").value = normalizeWaInput(u.wa);
+    }
+
+    function openLoginModalForSlot(slotKey, mode = "login") {
+      const u = state.users[slotKey];
+      populateSetupTargetSelect(slotKey);
+      if (u && u.role !== "admin_total" && slotKey !== "ricky") {
+        document.getElementById("loginUser").value = u.username || slotKey;
+        document.getElementById("loginPass").value = "";
+        document.getElementById("loginModalTitle").textContent = `Acceso: ${u.name}`;
+        document.getElementById("loginModalSubtitle").textContent =
+          `Puesto: ${getRankLabelForDisplay(u.role)}. Colocá tu usuario y contraseña o creá/configurá tu usuario y clave.`;
+      } else {
+        document.getElementById("loginUser").value = "";
+        document.getElementById("loginPass").value = "";
+        document.getElementById("loginModalTitle").textContent = "Ingresar al sistema";
+        document.getElementById("loginModalSubtitle").textContent =
+          "Ingresá con tu usuario y contraseña o creá/configurá tu acceso:";
+      }
+      switchAuthModalMode(mode);
+      document.getElementById("loginModal").classList.add("open");
+    }
+
+    function openLoginModal() {
+      openLoginModalForSlot("v1", "login");
+    }
+
+    document.getElementById("btnOpenLogin").onclick = openLoginModal;
+    function closeLogin() { document.getElementById("loginModal").classList.remove("open"); }
+
+    document.getElementById("quickSetupUserForm").onsubmit = (e) => {
+      e.preventDefault();
+      const slot = document.getElementById("setupTargetSlot").value;
+      const targetUser = state.users[slot];
+      if (!targetUser || slot === "ricky" || targetUser.role === "admin_total") return;
+
+      const newName = document.getElementById("setupUserName").value.trim();
+      const newLogin = document.getElementById("setupUserLogin").value.trim().toLowerCase();
+      const newPass = document.getElementById("setupUserPass").value;
+      const newWa = normalizeWaInput(document.getElementById("setupUserWa").value);
+
+      if (!newName || !newLogin || !newPass) {
+        alert("Completá nombre, usuario y contraseña.");
+        return;
+      }
+
+      for (const [k, uObj] of Object.entries(state.users)) {
+        if (k !== slot && (k.toLowerCase() === newLogin || (uObj.username || "").toLowerCase() === newLogin)) {
+          alert("Ese usuario ya está usado por otro integrante.");
+          return;
+        }
+      }
+
+      targetUser.name = newName;
+      targetUser.username = newLogin;
+      targetUser.pass = newPass;
+      targetUser.wa = newWa;
+      targetUser.active = true;
+
+      if (!saveState()) return;
+      selectedWorkerPeerSlot = "";
+      closeLogin();
+      renderPublic();
+      activateSessionForSlot(slot);
+      alert(`Usuario "${newLogin}" guardado para ${newName}.`);
     };
 
     function findUserSlotByLogin(inputUser, inputPass) {
@@ -1325,6 +2192,24 @@
         }
       }
       return null;
+    }
+
+    function activateSessionForSlot(slotKey) {
+      if (!slotKey || !state.users[slotKey]) return false;
+      if (state.users[slotKey].active === false) {
+        persistActiveSession(null);
+        return false;
+      }
+      currentSlotKey = slotKey;
+      persistActiveSession(slotKey);
+      touchUserPresence(slotKey);
+      applyThemeForUser(state.users[currentSlotKey]);
+      document.getElementById("btnOpenLogin").style.display = "none";
+      document.getElementById("btnLogout").style.display = "inline-flex";
+      document.getElementById("pcDate").value = getTodayISO();
+      renderTeamRanksStrip();
+      renderPanels();
+      return true;
     }
 
     function findWorkerSlotByRefParam(refParam) {
@@ -1362,8 +2247,60 @@
     function consultarPlan(planName) {
       const ref = getRefWorker();
       const asesorTxt = ref ? ` (referido por ${state.users[ref].name})` : "";
-      const msg = encodeURIComponent(`Hola Tecno Hogar, quiero consultar por el *${planName}*${asesorTxt}.`);
+      const msg = encodeURIComponent(`Hola Tecno Hogar, quiero consultar por *${planName}*${asesorTxt}.`);
       window.open(`https://wa.me/${getActiveWa()}?text=${msg}`, "_blank");
+    }
+
+    function shareClientWhatsApp(clientId) {
+      const c = state.clients.find(item => item.id === clientId);
+      if (!c) return;
+      const sheetName = c.sheetCategory === "prizes" ? "Clientes de Premios" : "Préstamos";
+      const lines = [
+        `Tecno Hogar — ${sheetName}`,
+        `Cliente: ${c.name} (DNI: ${c.dni})`,
+        `Tel: ${c.phone}`,
+        `${c.sheetCategory === "prizes" ? "Campaña/Sorteo" : "Plan/Producto"}: ${c.product || c.plan || "-"}`,
+        `${c.sheetCategory === "prizes" ? "Premio" : "Beneficio"}: ${c.benefit || "-"}`,
+        c.amount ? `Monto/Cuota: ${c.amount}` : "",
+        `Estado: ${c.status}`,
+        c.followUp ? `Próximo contacto: ${c.followUp}` : ""
+      ].filter(Boolean);
+      const waTarget = toWaLinkNumber(c.phone) || getActiveWa();
+      window.open(`https://wa.me/${waTarget}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
+    }
+
+    function renderWaQuickButton(topicTitle) {
+      const safeTopic = escapeHtmlAttr(topicTitle || "Novedad Tecno Hogar");
+      return `<button type="button" class="btn btn-primary btn-sm" onclick="consultarPlan('${safeTopic}')">WhatsApp</button>`;
+    }
+
+    function renderMediaItemHtml(item) {
+      if (!item.imageData) return "";
+      const isVideo = item.mediaType === "video" || (typeof item.imageData === "string" && item.imageData.startsWith("data:video/"));
+      if (isVideo) {
+        return `<video src="${item.imageData}" controls playsinline preload="metadata"></video>`;
+      }
+      return `<img src="${item.imageData}" alt="${escapeHtmlAttr(item.caption || 'Contenido Tecno Hogar')}" />`;
+    }
+
+    function renderMediaCardContent(item, extraButtonHtml = "") {
+      const textHtml = item.text ? `<div class="flyer-text">${item.text}</div>` : "";
+      const stamp = formatAuditStamp(item.createdBy, item.createdAt, item.updatedBy, item.updatedAt);
+      const stampHtml = stamp ? `<div class="audit-stamp">${stamp}</div>` : "";
+      return `
+        ${renderMediaItemHtml(item)}
+        <div class="flyer-body">
+          <div class="flyer-caption">
+            <span>${item.caption || "Novedad Tecno Hogar"}</span>
+            <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+              ${renderWaQuickButton(item.caption || "Novedad Tecno Hogar")}
+              ${extraButtonHtml}
+            </div>
+          </div>
+          ${textHtml}
+          ${stampHtml}
+        </div>
+      `;
     }
 
     function renderFlyers() {
@@ -1376,17 +2313,14 @@
 
       const section = document.getElementById("flyersSection");
       const gallery = document.getElementById("flyersGallery");
-      if (!combined.length) {
+      if (state.hiddenSections.flyersSection || !combined.length) {
         section.style.display = "none";
         return;
       }
       section.style.display = "block";
       gallery.innerHTML = combined.map(f => `
         <div class="flyer-card">
-          <img src="${f.imageData}" alt="${f.caption || 'Foto Tecno Hogar'}" />
-          <div class="flyer-caption">
-            <span>${f.caption || "Novedad Tecno Hogar"}</span>
-          </div>
+          ${renderMediaCardContent(f)}
         </div>
       `).join("");
     }
@@ -1394,22 +2328,26 @@
     function renderPublicPolls() {
       const sec = document.getElementById("pollsPublicSection");
       const list = document.getElementById("publicPollsList");
-      if (!Array.isArray(state.polls) || !state.polls.length) {
+      if (state.hiddenSections.pollsPublicSection || !Array.isArray(state.polls) || !state.polls.length) {
         sec.style.display = "none";
         return;
       }
       sec.style.display = "block";
-      list.innerHTML = state.polls.map(poll => `
-        <div class="poll-card">
-          <strong>${poll.question}</strong>
-          <div class="poll-options">
-            ${poll.options.map((opt, idx) => {
-              const votes = (poll.votes && poll.votes[idx]) || 0;
-              return `<button type="button" class="btn btn-ghost btn-sm" onclick="votePoll(${poll.id}, ${idx})">${opt} (${votes})</button>`;
-            }).join("")}
+      list.innerHTML = state.polls.map(poll => {
+        const stamp = formatAuditStamp(poll.createdBy, poll.createdAt, poll.updatedBy, poll.updatedAt);
+        return `
+          <div class="poll-card">
+            <strong>${poll.question}</strong>
+            ${stamp ? `<div class="audit-stamp" style="margin-top:2px;">${stamp}</div>` : ""}
+            <div class="poll-options">
+              ${poll.options.map((opt, idx) => {
+                const votes = (poll.votes && poll.votes[idx]) || 0;
+                return `<button type="button" class="btn btn-ghost btn-sm" onclick="votePoll(${poll.id}, ${idx})">${opt} (${votes})</button>`;
+              }).join("")}
+            </div>
           </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     function votePoll(pollId, optIdx) {
@@ -1417,9 +2355,324 @@
       if (!poll) return;
       if (!Array.isArray(poll.votes)) poll.votes = poll.options.map(() => 0);
       poll.votes[optIdx] = (poll.votes[optIdx] || 0) + 1;
-      saveState();
+      poll.updatedAt = getNowStamp();
+      if (currentSlotKey && state.users[currentSlotKey]) {
+        touchUserPresence(currentSlotKey);
+        poll.updatedBy = state.users[currentSlotKey].name;
+      }
+      if (!saveState()) return;
       renderPublicPolls();
       renderPanelPollsManager();
+    }
+
+    function renderCustomPageBlocks() {
+      const container = document.getElementById("customSectionsContainer");
+      if (!container) return;
+      const visibleBlocks = (state.customBlocks || []).filter(b => b && b.hidden !== true);
+      if (!visibleBlocks.length) {
+        container.innerHTML = "";
+        return;
+      }
+      container.innerHTML = visibleBlocks.map(b => {
+        const stamp = formatAuditStamp(b.createdBy, b.createdAt, b.updatedBy, b.updatedAt);
+        return `
+          <section class="custom-section-block">
+            <div class="card">
+              <span class="tag">${b.tag || "Sección"}</span>
+              <h3>${b.title}</h3>
+              <p class="desc" style="white-space:pre-line;">${b.text || ""}</p>
+              ${stamp ? `<div class="audit-stamp" style="margin-bottom:10px;">${stamp}</div>` : ""}
+              <button type="button" class="btn btn-dark btn-sm" onclick="consultarPlan('${escapeHtmlAttr(b.title || "Consulta")}')">Consultar por WhatsApp</button>
+            </div>
+          </section>
+        `;
+      }).join("");
+    }
+
+    function applyBuiltInSectionVisibility() {
+      const mapIds = ["acceso", "teamRanksStrip", "planes", "beneficios"];
+      mapIds.forEach(secId => {
+        const el = document.getElementById(secId);
+        if (!el) return;
+        el.style.display = state.hiddenSections[secId] ? "none" : "";
+      });
+    }
+
+    function canEditStructure() {
+      return Boolean(currentSlotKey && state.users[currentSlotKey] && state.users[currentSlotKey].active !== false);
+    }
+
+    function canDeleteCustomBlock(blk) {
+      const actor = state.users[currentSlotKey];
+      if (!actor || actor.active === false) return false;
+      if (hasFullOpsAccess(actor.role)) return true;
+      return blk.createdBySlot === currentSlotKey;
+    }
+
+    function toggleBuiltInSection(secId) {
+      if (!canEditStructure()) return;
+      touchUserPresence(currentSlotKey);
+      state.hiddenSections[secId] = !state.hiddenSections[secId];
+      if (!saveState()) return;
+      renderPublic();
+      renderPageStructureManager();
+    }
+
+    function createCustomPageBlock() {
+      if (!canEditStructure()) return;
+      touchUserPresence(currentSlotKey);
+      const tag = document.getElementById("newBlockTag").value.trim() || "Novedad";
+      const title = document.getElementById("newBlockTitle").value.trim();
+      const text = document.getElementById("newBlockText").value.trim();
+      if (!title || !text) {
+        alert("Completá el título y el texto del nuevo bloque.");
+        return;
+      }
+      const actor = state.users[currentSlotKey];
+      const nowStamp = getNowStamp();
+      state.customBlocks.push({
+        id: Date.now(),
+        tag,
+        title,
+        text,
+        hidden: false,
+        createdBySlot: currentSlotKey,
+        createdBy: actor.name,
+        createdAt: nowStamp,
+        updatedBy: actor.name,
+        updatedAt: nowStamp
+      });
+      document.getElementById("newBlockTag").value = "";
+      document.getElementById("newBlockTitle").value = "";
+      document.getElementById("newBlockText").value = "";
+      if (!saveState()) return;
+      renderPublic();
+      renderPageStructureManager();
+      alert("Nuevo bloque agregado a la página.");
+    }
+
+    function duplicateCustomBlock(blockId) {
+      if (!canEditStructure()) return;
+      touchUserPresence(currentSlotKey);
+      const blk = state.customBlocks.find(b => b.id === blockId);
+      if (!blk) return;
+      const actor = state.users[currentSlotKey];
+      const nowStamp = getNowStamp();
+      const idx = state.customBlocks.findIndex(b => b.id === blockId);
+      const copyObj = {
+        ...blk,
+        id: Date.now(),
+        title: `${blk.title} (Copia)`,
+        hidden: false,
+        createdBySlot: currentSlotKey,
+        createdBy: actor.name,
+        createdAt: nowStamp,
+        updatedBy: actor.name,
+        updatedAt: nowStamp
+      };
+      state.customBlocks.splice(idx + 1, 0, copyObj);
+      if (!saveState()) return;
+      renderPublic();
+      renderPageStructureManager();
+    }
+
+    function moveCustomBlock(blockId, direction) {
+      if (!canEditStructure()) return;
+      touchUserPresence(currentSlotKey);
+      const idx = state.customBlocks.findIndex(b => b.id === blockId);
+      if (idx === -1) return;
+      const targetIdx = idx + direction;
+      if (targetIdx < 0 || targetIdx >= state.customBlocks.length) return;
+      const temp = state.customBlocks[idx];
+      state.customBlocks[idx] = state.customBlocks[targetIdx];
+      state.customBlocks[targetIdx] = temp;
+      const actor = state.users[currentSlotKey];
+      const nowStamp = getNowStamp();
+      state.customBlocks[idx].updatedBy = actor.name;
+      state.customBlocks[idx].updatedAt = nowStamp;
+      state.customBlocks[targetIdx].updatedBy = actor.name;
+      state.customBlocks[targetIdx].updatedAt = nowStamp;
+      if (!saveState()) return;
+      renderPublic();
+      renderPageStructureManager();
+    }
+
+    function toggleCustomBlockVisibility(blockId) {
+      if (!canEditStructure()) return;
+      touchUserPresence(currentSlotKey);
+      const blk = state.customBlocks.find(b => b.id === blockId);
+      if (!blk) return;
+      blk.hidden = !blk.hidden;
+      blk.updatedBy = state.users[currentSlotKey].name;
+      blk.updatedAt = getNowStamp();
+      if (!saveState()) return;
+      renderPublic();
+      renderPageStructureManager();
+    }
+
+    function deleteCustomBlock(blockId) {
+      const blk = state.customBlocks.find(b => b.id === blockId);
+      if (!blk) return;
+      if (!canDeleteCustomBlock(blk)) {
+        alert("Solo quien creó este bloque (o administración/encargado) puede borrarlo.");
+        return;
+      }
+      if (!confirm("¿Borrar este bloque de la página?")) return;
+      touchUserPresence(currentSlotKey);
+      state.customBlocks = state.customBlocks.filter(b => b.id !== blockId);
+      if (!saveState()) return;
+      renderPublic();
+      renderPageStructureManager();
+    }
+
+    function restoreDefaultStructure() {
+      if (!canEditStructure()) return;
+      if (!confirm("¿Restaurar las secciones base y borrar los bloques que creaste?")) return;
+      touchUserPresence(currentSlotKey);
+      const actor = state.users[currentSlotKey];
+      state.hiddenSections = { ...DEFAULT_HIDDEN_SECTIONS };
+      if (hasFullOpsAccess(actor.role)) {
+        state.customBlocks = [];
+      } else {
+        state.customBlocks = state.customBlocks.filter(b => b.createdBySlot !== currentSlotKey);
+      }
+      if (!saveState()) return;
+      renderPublic();
+      renderPageStructureManager();
+    }
+
+    function renderPageStructureManager() {
+      const box = document.getElementById("pageStructureManagerList");
+      if (!box || !canEditStructure()) return;
+
+      const baseSections = [
+        { id: "acceso", label: "Portada principal y accesos" },
+        { id: "teamRanksStrip", label: "Franja de equipo (Admin / Encargado / Trabajadores)" },
+        { id: "flyersSection", label: "Galería de flyers, fotos y videos" },
+        { id: "pollsPublicSection", label: "Encuestas activas" },
+        { id: "planes", label: "Planes de préstamos" },
+        { id: "beneficios", label: "Beneficios y adjudicaciones especiales" }
+      ];
+
+      const baseHtml = baseSections.map(s => {
+        const isHidden = Boolean(state.hiddenSections[s.id]);
+        return `
+          <div class="structure-item-row">
+            <div>
+              <strong>${s.label}</strong>
+              <span class="status-badge ${isHidden ? "st-rechazado" : "st-aprobado"}" style="margin-left:6px;">${isHidden ? "Oculta" : "Visible"}</span>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="toggleBuiltInSection('${s.id}')">
+              ${isHidden ? "Mostrar" : "Ocultar"}
+            </button>
+          </div>
+        `;
+      }).join("");
+
+      const customHtml = (state.customBlocks || []).map((b, idx) => {
+        const isHidden = Boolean(b.hidden);
+        const canDel = canDeleteCustomBlock(b);
+        const stamp = formatAuditStamp(b.createdBy, b.createdAt, b.updatedBy, b.updatedAt);
+        return `
+          <div class="structure-item-row">
+            <div>
+              <strong>[Nuevo] ${b.title}</strong>
+              <span class="status-badge ${isHidden ? "st-rechazado" : "st-aprobado"}" style="margin-left:6px;">${isHidden ? "Oculto" : "Visible"}</span>
+              ${stamp ? `<div class="audit-stamp">${stamp}</div>` : ""}
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-ghost btn-sm" onclick="moveCustomBlock(${b.id}, -1)" ${idx === 0 ? "disabled" : ""}>▲</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="moveCustomBlock(${b.id}, 1)" ${idx === state.customBlocks.length - 1 ? "disabled" : ""}>▼</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="duplicateCustomBlock(${b.id})">Duplicar</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="toggleCustomBlockVisibility(${b.id})">
+                ${isHidden ? "Mostrar" : "Ocultar"}
+              </button>
+              ${canDel ? `<button type="button" class="btn btn-danger btn-sm" onclick="deleteCustomBlock(${b.id})">Borrar</button>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      box.innerHTML = baseHtml + customHtml;
+    }
+
+    function exportBackupJson() {
+      if (!canEditStructure()) return;
+      touchUserPresence(currentSlotKey);
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        version: STORAGE_KEY,
+        state
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `tecno_hogar_respaldo_${getTodayISO()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportActiveSheetCsv() {
+      if (!canEditStructure()) return;
+      touchUserPresence(currentSlotKey);
+      const rows = state.clients.filter(
+        c => c.ownerSlot === currentSlotKey && ((c.sheetCategory === "prizes" ? "prizes" : "loans") === activeSheetCategory)
+      );
+      const headers = ["Planilla", "Nombre", "DNI", "Telefono", "Fecha", "Producto/Campana", "Beneficio/Premio", "Monto/Cuota", "Proximo Contacto", "Estado", "Observaciones"];
+      const escapeCsv = (val) => `"${String(val || "").replace(/"/g, '""')}"`;
+      const csvLines = [
+        headers.map(escapeCsv).join(","),
+        ...rows.map(c => [
+          activeSheetCategory === "prizes" ? "Clientes de Premios" : "Préstamos",
+          c.name,
+          c.dni,
+          c.phone,
+          c.date,
+          c.product || c.plan || "",
+          c.benefit || "",
+          c.amount || "",
+          c.followUp || "",
+          c.status,
+          c.notes || ""
+        ].map(escapeCsv).join(","))
+      ];
+      const blob = new Blob([csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `tecno_hogar_${activeSheetCategory}_${getTodayISO()}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function importBackupJson(event) {
+      if (!canEditStructure()) return;
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          const candidate = parsed && parsed.state && typeof parsed.state === "object" ? parsed.state : parsed;
+          if (!candidate || typeof candidate !== "object" || !candidate.users) {
+            alert("El archivo JSON no tiene un formato válido de Tecno Hogar.");
+            return;
+          }
+          if (!confirm("¿Reemplazar los datos actuales con los del respaldo JSON?")) return;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(candidate));
+          window.location.reload();
+        } catch (err) {
+          alert("No se pudo leer el archivo JSON.");
+        } finally {
+          event.target.value = "";
+        }
+      };
+      reader.readAsText(file);
     }
 
     function renderPublic() {
@@ -1429,11 +2682,12 @@
       if (ref && state.users[ref] && state.users[ref].role === "worker") {
         const w = state.users[ref];
         banner.style.display = "flex";
-        document.getElementById("refBannerTitle").textContent = `Panel y enlace directo de ${w.name}`;
+        document.getElementById("refBannerTitle").textContent = `Atención de ${w.name}`;
         document.getElementById("refBannerText").textContent =
           w.bio || `WhatsApp directo: ${normalizeWaInput(w.wa)}. Las consultas van a su línea.`;
-        if (Array.isArray(w.photos) && w.photos.length && w.photos[0].imageData) {
-          avatar.src = w.photos[0].imageData;
+        const photoPreview = getUserPhotoPreview(w);
+        if (Array.isArray(w.photos) && w.photos.some(p => p && p.imageData && !String(p.imageData).startsWith("data:video/"))) {
+          avatar.src = photoPreview;
           avatar.style.display = "block";
         } else {
           avatar.style.display = "none";
@@ -1455,16 +2709,12 @@
       document.getElementById("benefitDesc").textContent = state.benefit.desc;
       document.getElementById("benefitStatus").textContent = state.benefit.status;
 
+      applyBuiltInSectionVisibility();
       renderTeamRanksStrip();
       renderFlyers();
       renderPublicPolls();
+      renderCustomPageBlocks();
     }
-
-    function openLoginModal() {
-      document.getElementById("loginModal").classList.add("open");
-    }
-    document.getElementById("btnOpenLogin").onclick = openLoginModal;
-    function closeLogin() { document.getElementById("loginModal").classList.remove("open"); }
 
     document.getElementById("loginForm").onsubmit = (e) => {
       e.preventDefault();
@@ -1479,20 +2729,22 @@
         alert("Esta cuenta fue dada de baja.");
         return;
       }
-      currentSlotKey = found.slotKey;
+      selectedWorkerPeerSlot = "";
       closeLogin();
-      document.getElementById("btnOpenLogin").style.display = "none";
-      document.getElementById("btnLogout").style.display = "inline-flex";
-      document.getElementById("pcDate").value = getTodayISO();
-      renderPanels();
+      activateSessionForSlot(found.slotKey);
     };
 
     document.getElementById("btnLogout").onclick = () => {
       currentSlotKey = null;
+      selectedWorkerPeerSlot = "";
       expandedClientIds.clear();
+      persistActiveSession(null);
+      applyThemeForUser({ theme: DEFAULT_THEME });
+      initEmbeddedLinksInPanels();
       document.getElementById("btnOpenLogin").style.display = "inline-flex";
       document.getElementById("btnLogout").style.display = "none";
       document.querySelectorAll(".panel-box").forEach(el => el.classList.remove("active"));
+      renderTeamRanksStrip();
     };
 
     function statusBadgeClass(st) {
@@ -1502,23 +2754,60 @@
       return "st-pendiente";
     }
 
-    function filterClients(list, queryText) {
+    function parseAmountNumber(rawAmount) {
+      if (!rawAmount) return 0;
+      const match = String(rawAmount).replace(/\./g, "").match(/\d+(?:,\d+)?/);
+      if (!match) return 0;
+      const num = parseFloat(match[0].replace(",", "."));
+      return Number.isFinite(num) ? num : 0;
+    }
+
+    function computeClosingSummary(list) {
+      const closedCount = list.filter(c => c.status === "Venta" || c.status === "Entregado").length;
+      const totalAmount = list.reduce((acc, c) => acc + parseAmountNumber(c.amount), 0);
+      const formattedAmount = totalAmount > 0 ? `$${totalAmount.toLocaleString("es-AR")}` : "$0";
+      return { closedCount, formattedAmount };
+    }
+
+    function switchActiveSheetCategory(category) {
+      activeSheetCategory = category === "prizes" ? "prizes" : "loans";
+      if (currentSlotKey) touchUserPresence(currentSlotKey);
+      renderPersonalSheet();
+    }
+
+    function filterClients(list, queryText, statusFilter = "ALL", sheetCategory = "ALL", followUpFilter = "ALL") {
       const q = (queryText || "").trim().toLowerCase();
-      if (!q) return list;
-      return list.filter(c =>
-        (c.name || "").toLowerCase().includes(q) ||
-        (c.dni || "").toLowerCase().includes(q) ||
-        (c.phone || "").toLowerCase().includes(q) ||
-        (c.date || "").toLowerCase().includes(q) ||
-        (c.product || c.plan || "").toLowerCase().includes(q) ||
-        (c.benefit || "").toLowerCase().includes(q) ||
-        (c.status || "").toLowerCase().includes(q) ||
-        (c.notes || "").toLowerCase().includes(q) ||
-        (state.users[c.ownerSlot]?.name || "").toLowerCase().includes(q)
-      );
+      const todayIso = getTodayISO();
+      return list.filter(c => {
+        const itemCategory = c.sheetCategory === "prizes" ? "prizes" : "loans";
+        if (sheetCategory && sheetCategory !== "ALL" && itemCategory !== sheetCategory) {
+          return false;
+        }
+        if (statusFilter && statusFilter !== "ALL" && c.status !== statusFilter) {
+          return false;
+        }
+        if (followUpFilter === "TODAY_OR_OVERDUE") {
+          if (!c.followUp || c.followUp > todayIso) return false;
+        }
+        if (!q) return true;
+        return (
+          (c.name || "").toLowerCase().includes(q) ||
+          (c.dni || "").toLowerCase().includes(q) ||
+          (c.phone || "").toLowerCase().includes(q) ||
+          (c.date || "").toLowerCase().includes(q) ||
+          (c.product || c.plan || "").toLowerCase().includes(q) ||
+          (c.benefit || "").toLowerCase().includes(q) ||
+          (c.amount || "").toLowerCase().includes(q) ||
+          (c.followUp || "").toLowerCase().includes(q) ||
+          (c.status || "").toLowerCase().includes(q) ||
+          (c.notes || "").toLowerCase().includes(q) ||
+          (state.users[c.ownerSlot]?.name || "").toLowerCase().includes(q)
+        );
+      });
     }
 
     function toggleClientExpand(clientId) {
+      if (currentSlotKey) touchUserPresence(currentSlotKey);
       if (expandedClientIds.has(clientId)) {
         expandedClientIds.delete(clientId);
       } else {
@@ -1528,13 +2817,26 @@
     }
 
     function onSearchAutoExpand(inputId, scope) {
+      if (currentSlotKey) touchUserPresence(currentSlotKey);
       const q = (document.getElementById(inputId)?.value || "").trim();
       if (q) {
         let pool = state.clients;
+        let stFilter = "ALL";
+        let sheetCat = "ALL";
+        let fuFilter = "ALL";
         if (scope === "personal") {
           pool = state.clients.filter(c => c.ownerSlot === currentSlotKey);
+          stFilter = document.getElementById("personalStatusFilter")?.value || "ALL";
+          sheetCat = activeSheetCategory;
+          fuFilter = document.getElementById("personalFollowUpFilter")?.value || "ALL";
+        } else if (scope === "manager") {
+          stFilter = document.getElementById("managerStatusFilter")?.value || "ALL";
+          sheetCat = document.getElementById("managerSheetFilter")?.value || "ALL";
+        } else if (scope === "root") {
+          stFilter = document.getElementById("rootStatusFilter")?.value || "ALL";
+          sheetCat = document.getElementById("rootSheetFilter")?.value || "ALL";
         }
-        filterClients(pool, q).forEach(c => expandedClientIds.add(c.id));
+        filterClients(pool, q, stFilter, sheetCat, fuFilter).forEach(c => expandedClientIds.add(c.id));
       }
       if (scope === "personal") renderPersonalSheet();
       if (scope === "manager") renderManagerPanel();
@@ -1544,10 +2846,10 @@
     function renderExpandableClientsList(containerId, list, options = {}) {
       const box = document.getElementById(containerId);
       if (!box) return;
-      const { showOwner = false, showDelete = false } = options;
+      const { showOwner = false, showDelete = false, showSheetTag = false } = options;
 
       if (!list.length) {
-        box.innerHTML = `<div class="card" style="padding:14px; font-size:0.88rem; color:var(--muted);">No hay clientes para mostrar en este listado.</div>`;
+        box.innerHTML = `<div class="card" style="padding:14px; font-size:0.88rem; color:var(--muted);">No hay registros para mostrar con ese filtro o búsqueda.</div>`;
         return;
       }
 
@@ -1556,14 +2858,18 @@
         const prodText = c.product || c.plan || "-";
         const benText = c.benefit || "-";
         const ownerName = state.users[c.ownerSlot]?.name || c.ownerSlot;
+        const sheetLabel = (c.sheetCategory === "prizes") ? "Clientes de Premios" : "Préstamos";
+        const stamp = formatAuditStamp(c.createdBy, c.createdAt, c.updatedBy, c.updatedAt);
         return `
           <div class="client-expand-card ${isExpanded ? "expanded" : ""}">
             <div class="client-summary-row" onclick="toggleClientExpand(${c.id})">
               <div class="client-summary-main">
                 <strong>#${idx + 1}</strong>
+                ${showSheetTag ? `<span class="tag" style="margin:0;">${sheetLabel}</span>` : ""}
                 <strong>${c.name}</strong>
                 <span style="color:var(--muted);">· DNI ${c.dni}</span>
                 <span style="color:var(--primary); font-weight:600;">· ${prodText}</span>
+                ${c.amount ? `<span style="color:var(--muted);">· ${c.amount}</span>` : ""}
                 <span class="status-badge ${statusBadgeClass(c.status)}">${c.status}</span>
               </div>
               <span class="btn btn-ghost btn-sm">${isExpanded ? "Contraer ▲" : "Ampliar ▼"}</span>
@@ -1571,6 +2877,10 @@
 
             <div class="client-details-drawer">
               <div class="client-detail-grid">
+                <div class="client-detail-item">
+                  <strong>Planilla</strong>
+                  <span>${sheetLabel}</span>
+                </div>
                 <div class="client-detail-item">
                   <strong>Nombre y Apellido</strong>
                   <span>${c.name}</span>
@@ -1588,12 +2898,20 @@
                   <span>${c.date || "-"}</span>
                 </div>
                 <div class="client-detail-item">
-                  <strong>Producto</strong>
+                  <strong>${c.sheetCategory === "prizes" ? "Categoría / Sorteo" : "Producto / Plan"}</strong>
                   <span>${prodText}</span>
                 </div>
                 <div class="client-detail-item">
-                  <strong>Beneficio Adquirido</strong>
+                  <strong>${c.sheetCategory === "prizes" ? "Premio / Beneficio" : "Beneficio Adquirido"}</strong>
                   <span>${benText}</span>
+                </div>
+                <div class="client-detail-item">
+                  <strong>Monto / Cuota</strong>
+                  <span>${c.amount || "-"}</span>
+                </div>
+                <div class="client-detail-item">
+                  <strong>Próximo Contacto</strong>
+                  <span>${c.followUp || "-"}</span>
                 </div>
                 ${showOwner ? `
                   <div class="client-detail-item">
@@ -1605,9 +2923,16 @@
                   <strong>Observaciones</strong>
                   <span>${c.notes || "-"}</span>
                 </div>
+                ${stamp ? `
+                  <div class="client-detail-item" style="grid-column: 1 / -1;">
+                    <strong>Registro / Historial</strong>
+                    <span class="audit-stamp">${stamp}</span>
+                  </div>
+                ` : ""}
               </div>
 
               <div class="client-actions-bar">
+                <button type="button" class="btn btn-primary btn-sm" onclick="shareClientWhatsApp(${c.id})">Enviar resumen WhatsApp</button>
                 <label style="margin:0; font-size:0.8rem;">Estado:</label>
                 <select onchange="setClientStatus(${c.id}, this.value)" style="width:auto; padding:6px 10px; font-size:0.84rem;">
                   ${CLIENT_STATUSES.map(st => `<option value="${st}" ${c.status === st ? "selected" : ""}>${st}</option>`).join("")}
@@ -1636,21 +2961,22 @@
       return role === "admin_general" || role === "manager";
     }
 
-    function toggleWorkerActive(slot) {
+    function toggleAccountActive(slot) {
       const actor = state.users[currentSlotKey];
       if (!actor || !hasFullOpsAccess(actor.role)) return;
       if (slot === "ricky" || state.users[slot]?.role === "admin_total") return;
+      touchUserPresence(currentSlotKey);
 
       const emp = state.users[slot];
       if (!emp) return;
       const nextActive = emp.active === false ? true : false;
       const msg = nextActive
         ? `¿Reactivar la cuenta de ${emp.name}?`
-        : `¿Dar de baja la cuenta de ${emp.name}? Ya no podrá ingresar.`;
+        : `¿Desactivar / dar de baja la cuenta de ${emp.name}? Ya no podrá ingresar.`;
       if (!confirm(msg)) return;
 
       emp.active = nextActive;
-      saveState();
+      if (!saveState()) return;
       renderPublic();
       renderPanels();
     }
@@ -1678,6 +3004,7 @@
     document.getElementById("teamChatForm").onsubmit = (e) => {
       e.preventDefault();
       if (!currentSlotKey || !state.users[currentSlotKey]) return;
+      touchUserPresence(currentSlotKey);
       const input = document.getElementById("chatInput");
       const text = input.value.trim();
       if (!text) return;
@@ -1690,10 +3017,66 @@
         text,
         time: now
       });
-      saveState();
+      if (!saveState()) return;
       input.value = "";
       renderTeamChat();
     };
+
+    function getPrivateThreadKey(slotA, slotB) {
+      return [slotA, slotB].sort().join("__");
+    }
+
+    function appendPrivateMessage(senderSlot, peerSlot, text) {
+      const user = state.users[senderSlot];
+      if (!user || !peerSlot || !state.users[peerSlot]) return false;
+      touchUserPresence(senderSlot);
+      const now = new Date().toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" });
+      const pairKey = getPrivateThreadKey(senderSlot, peerSlot);
+      if (!Array.isArray(state.workerPrivateChats[pairKey])) {
+        state.workerPrivateChats[pairKey] = [];
+      }
+      const msgObj = {
+        id: Date.now(),
+        sender: user.name,
+        senderSlot,
+        senderWa: normalizeWaInput(user.wa),
+        peerSlot,
+        text,
+        time: now
+      };
+      state.workerPrivateChats[pairKey].push(msgObj);
+      if (!Array.isArray(state.workerPrivateChats[senderSlot])) {
+        state.workerPrivateChats[senderSlot] = [];
+      }
+      state.workerPrivateChats[senderSlot].push(msgObj);
+      return saveState();
+    }
+
+    function getWorkerPrivateMessagesForPair(slotA, slotB) {
+      if (!state.workerPrivateChats || typeof state.workerPrivateChats !== "object") {
+        state.workerPrivateChats = {};
+      }
+      const pairKey = getPrivateThreadKey(slotA, slotB);
+      const legacyA = Array.isArray(state.workerPrivateChats[slotA]) ? state.workerPrivateChats[slotA] : [];
+      const pairMsgs = Array.isArray(state.workerPrivateChats[pairKey]) ? state.workerPrivateChats[pairKey] : [];
+
+      return [...legacyA.filter(m => !m.peerSlot || m.peerSlot === slotB), ...pairMsgs]
+        .sort((a, b) => (a.id || 0) - (b.id || 0));
+    }
+
+    function selectWorkerPeerAndChat(peerSlot) {
+      selectedWorkerPeerSlot = peerSlot;
+      if (state.users[currentSlotKey]?.role === "worker") {
+        renderWorkerPrivateChat(currentSlotKey);
+        jumpToSection("workerPrivateChatCard");
+      } else if (state.users[currentSlotKey]?.role === "admin_total") {
+        const sel = document.getElementById("rootDirectWorkerSelect");
+        if (sel) sel.value = peerSlot;
+        renderRootWorkerQuickList();
+        renderRootAllWorkerChats();
+        jumpToSection("rootPrivateChatsCard");
+      }
+    }
 
     function renderWorkerPrivateChat(workerSlot) {
       const card = document.getElementById("workerPrivateChatCard");
@@ -1702,38 +3085,85 @@
         return;
       }
       card.style.display = "block";
-      const msgs = state.workerPrivateChats[workerSlot] || [];
+
+      const pickerList = document.getElementById("workerPeerPickerList");
+      const peerSelect = document.getElementById("workerPeerSelect");
+      const peers = Object.entries(state.users).filter(
+        ([s, u]) => s !== workerSlot && s !== "ricky" && u.role === "worker" && u.active !== false
+      );
+
+      if (!peers.length) {
+        pickerList.innerHTML = `<div class="chat-msg">No hay otros compañeros activos.</div>`;
+        peerSelect.innerHTML = `<option value="">Sin otros compañeros activos</option>`;
+        document.getElementById("workerPrivateMessagesList").innerHTML = `<div class="chat-msg">No hay otros compañeros disponibles para chat privado.</div>`;
+        return;
+      }
+
+      if (!selectedWorkerPeerSlot || !peers.some(([s]) => s === selectedWorkerPeerSlot)) {
+        selectedWorkerPeerSlot = peers[0][0];
+      }
+
+      pickerList.innerHTML = peers.map(([s, u]) => {
+        const isSel = s === selectedWorkerPeerSlot;
+        return `
+          <button type="button" class="worker-picker-btn ${isSel ? "selected" : ""}" onclick="onSelectWorkerPeerButton('${s}')">
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span class="live-dot ${isUserOnline(u) ? "online" : "offline"}"></span>
+              <strong>${u.name}</strong>
+            </div>
+            <span style="font-size:0.76rem; color:var(--muted);">@${u.username || s} · ${normalizeWaInput(u.wa)}</span>
+          </button>
+        `;
+      }).join("");
+
+      peerSelect.innerHTML = peers.map(([s, u]) => {
+        const waTxt = normalizeWaInput(u.wa);
+        return `<option value="${s}" ${s === selectedWorkerPeerSlot ? "selected" : ""}>${u.name} · ${waTxt}</option>`;
+      }).join("");
+
+      const peerUser = state.users[selectedWorkerPeerSlot];
+      const msgs = getWorkerPrivateMessagesForPair(workerSlot, selectedWorkerPeerSlot);
       const listEl = document.getElementById("workerPrivateMessagesList");
+
       listEl.innerHTML = msgs.map(m => `
         <div class="chat-msg">
           <div class="chat-meta">
-            <span>${m.sender}</span>
+            <span>${m.sender} (${m.senderWa || ""}) → ${peerUser ? `${peerUser.name} (${normalizeWaInput(peerUser.wa)})` : ""}</span>
             <span>${m.time}</span>
           </div>
           <div>${m.text}</div>
         </div>
-      `).join("") || `<div class="chat-msg">Tu chat privado está vacío. Solo vos y el Administrador Total pueden verlo.</div>`;
+      `).join("") || `<div class="chat-msg">Chat privado con ${peerUser ? `${peerUser.name} (${normalizeWaInput(peerUser.wa)})` : "compañero"}. Solo ustedes y el Administrador Total pueden verlo.</div>`;
       listEl.scrollTop = listEl.scrollHeight;
+    }
+
+    function onSelectWorkerPeerButton(peerSlot) {
+      selectedWorkerPeerSlot = peerSlot;
+      if (state.users[currentSlotKey]?.role === "worker") {
+        renderWorkerPrivateChat(currentSlotKey);
+      }
+    }
+
+    function onChangeWorkerPeer() {
+      selectedWorkerPeerSlot = document.getElementById("workerPeerSelect").value;
+      if (state.users[currentSlotKey]?.role === "worker") {
+        renderWorkerPrivateChat(currentSlotKey);
+      }
     }
 
     document.getElementById("workerPrivateChatForm").onsubmit = (e) => {
       e.preventDefault();
       if (state.users[currentSlotKey]?.role !== "worker") return;
+      const peerSlot = selectedWorkerPeerSlot || document.getElementById("workerPeerSelect").value;
+      if (!peerSlot) {
+        alert("Seleccioná un compañero.");
+        return;
+      }
       const input = document.getElementById("workerPrivateChatInput");
       const text = input.value.trim();
       if (!text) return;
-      const user = state.users[currentSlotKey];
-      const now = new Date().toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" });
-      if (!Array.isArray(state.workerPrivateChats[currentSlotKey])) {
-        state.workerPrivateChats[currentSlotKey] = [];
-      }
-      state.workerPrivateChats[currentSlotKey].push({
-        id: Date.now(),
-        sender: user.name,
-        text,
-        time: now
-      });
-      saveState();
+
+      if (!appendPrivateMessage(currentSlotKey, peerSlot, text)) return;
       input.value = "";
       renderWorkerPrivateChat(currentSlotKey);
       if (state.users[currentSlotKey]?.role === "admin_total") {
@@ -1741,11 +3171,28 @@
       }
     };
 
+    document.getElementById("rootDirectWorkerChatForm").onsubmit = (e) => {
+      e.preventDefault();
+      if (state.users[currentSlotKey]?.role !== "admin_total") return;
+      const peerSlot = document.getElementById("rootDirectWorkerSelect").value;
+      const input = document.getElementById("rootDirectWorkerChatInput");
+      const text = input.value.trim();
+      if (!peerSlot || !text) return;
+
+      if (!appendPrivateMessage(currentSlotKey, peerSlot, text)) return;
+      input.value = "";
+      renderRootAllWorkerChats();
+    };
+
     function renderPanels() {
       document.querySelectorAll(".panel-box").forEach(el => el.classList.remove("active"));
-      if (!currentSlotKey || !state.users[currentSlotKey]) return;
+      if (!currentSlotKey || !state.users[currentSlotKey]) {
+        initEmbeddedLinksInPanels();
+        return;
+      }
 
       const user = state.users[currentSlotKey];
+      applyThemeForUser(user);
 
       if (user.role === "worker") {
         renderPersonalSheet();
@@ -1765,71 +3212,141 @@
       if (!gallery) return;
       const photos = Array.isArray(user.photos) ? user.photos : [];
       if (!photos.length) {
-        gallery.innerHTML = `<p style="font-size:0.82rem; color:var(--muted);">Todavía no agregaste fotos a tu panel.</p>`;
+        gallery.innerHTML = `<p style="font-size:0.82rem; color:var(--muted);">Todavía no agregaste fotos ni videos a tu panel.</p>`;
         return;
       }
       gallery.innerHTML = photos.map(p => `
         <div class="flyer-card">
-          <img src="${p.imageData}" alt="${p.caption || 'Foto de mi panel'}" />
-          <div class="flyer-caption">
-            <span>${p.caption || "Foto del panel"}</span>
-            <button type="button" class="btn btn-danger btn-sm" onclick="deleteWorkerPhoto(${p.id})">Quitar</button>
-          </div>
+          ${renderMediaCardContent(p, `<button type="button" class="btn btn-danger btn-sm" onclick="deleteWorkerPhoto(${p.id})">Quitar</button>`)}
         </div>
       `).join("");
     }
 
-    function readSelectedPanelMedia(callback) {
-      const fileInput = document.getElementById("panelMediaFile");
-      const caption = document.getElementById("panelMediaCaption").value.trim() || "Novedad Tecno Hogar";
-      const file = fileInput.files && fileInput.files[0];
-      if (!file) {
-        alert("Seleccioná una foto o flyer primero.");
+    function readSelectedPanelMedia(fileInputId, videoUrlInputId, captionInputId, textInputId, callback) {
+      const fileInput = document.getElementById(fileInputId);
+      const videoUrlInput = document.getElementById(videoUrlInputId);
+      const captionInput = document.getElementById(captionInputId);
+      const textInput = document.getElementById(textInputId);
+
+      const caption = (captionInput?.value || "").trim() || "Novedad Tecno Hogar";
+      const text = (textInput?.value || "").trim();
+      const videoUrl = (videoUrlInput?.value || "").trim();
+      const file = fileInput?.files && fileInput.files[0];
+      const actorName = state.users[currentSlotKey]?.name || "Equipo";
+      const nowStamp = getNowStamp();
+
+      if (file) {
+        if (file.size > MAX_UPLOAD_BYTES) {
+          alert("El archivo supera los 6 MB recomendados para guardar en el navegador. Si es un video largo, usá el campo de Enlace de video.");
+          return;
+        }
+        const isVideo = file.type && file.type.startsWith("video/");
+        const reader = new FileReader();
+        reader.onload = () => {
+          callback({
+            imageData: reader.result,
+            caption,
+            text,
+            mediaType: isVideo ? "video" : "image",
+            createdBy: actorName,
+            createdAt: nowStamp,
+            updatedBy: actorName,
+            updatedAt: nowStamp
+          });
+          fileInput.value = "";
+          if (videoUrlInput) videoUrlInput.value = "";
+          if (captionInput) captionInput.value = "";
+          if (textInput) textInput.value = "";
+        };
+        reader.readAsDataURL(file);
         return;
       }
-      const reader = new FileReader();
-      reader.onload = () => {
-        callback(reader.result, caption);
-        fileInput.value = "";
-        document.getElementById("panelMediaCaption").value = "";
-      };
-      reader.readAsDataURL(file);
+
+      if (videoUrl) {
+        callback({
+          imageData: normalizeFinanceUrl(videoUrl, ""),
+          caption,
+          text,
+          mediaType: "video",
+          createdBy: actorName,
+          createdAt: nowStamp,
+          updatedBy: actorName,
+          updatedAt: nowStamp
+        });
+        if (videoUrlInput) videoUrlInput.value = "";
+        if (captionInput) captionInput.value = "";
+        if (textInput) textInput.value = "";
+        return;
+      }
+
+      if (text) {
+        callback({
+          imageData: "",
+          caption,
+          text,
+          mediaType: "text",
+          createdBy: actorName,
+          createdAt: nowStamp,
+          updatedBy: actorName,
+          updatedAt: nowStamp
+        });
+        if (captionInput) captionInput.value = "";
+        if (textInput) textInput.value = "";
+        return;
+      }
+
+      alert("Seleccioná una foto, video o flyer, ingresá un enlace de video o escribí un texto.");
     }
 
     function uploadMediaToOwnPanel() {
       const user = state.users[currentSlotKey];
       if (!user) return;
-      readSelectedPanelMedia((imageData, caption) => {
-        if (!Array.isArray(user.photos)) user.photos = [];
-        user.photos.unshift({ id: Date.now(), imageData, caption });
-        saveState();
+      touchUserPresence(currentSlotKey);
+      readSelectedPanelMedia("panelMediaFile", "panelVideoUrl", "panelMediaCaption", "panelMediaText", (mediaObj) => {
+        const prevPhotos = Array.isArray(user.photos) ? [...user.photos] : [];
+        user.photos = [{ id: Date.now(), ...mediaObj }, ...prevPhotos];
+        if (!saveState()) {
+          user.photos = prevPhotos;
+          return;
+        }
         renderWorkerPhotosInPanel(user);
         renderPublic();
-        alert("Foto agregada a tu panel.");
+        alert(mediaObj.mediaType === "video" ? "Video agregado a tu panel." : "Foto o publicación agregada a tu panel.");
       });
     }
 
     function uploadMediaToPublicFlyers() {
       if (!currentSlotKey || !state.users[currentSlotKey]) return;
-      readSelectedPanelMedia((imageData, caption) => {
-        state.flyers.unshift({ id: Date.now(), imageData, caption });
-        saveState();
+      touchUserPresence(currentSlotKey);
+      readSelectedPanelMedia("panelMediaFile", "panelVideoUrl", "panelMediaCaption", "panelMediaText", (mediaObj) => {
+        const prevFlyers = [...state.flyers];
+        state.flyers = [{ id: Date.now(), ...mediaObj }, ...prevFlyers];
+        if (!saveState()) {
+          state.flyers = prevFlyers;
+          return;
+        }
         renderPublic();
-        alert("Flyer publicado en la página principal.");
+        alert("Publicado en la página principal.");
       });
     }
 
     function deleteWorkerPhoto(photoId) {
       const user = state.users[currentSlotKey];
       if (!user) return;
-      user.photos = (user.photos || []).filter(p => p.id !== photoId);
-      saveState();
+      touchUserPresence(currentSlotKey);
+      const prevPhotos = [...(user.photos || [])];
+      user.photos = prevPhotos.filter(p => p.id !== photoId);
+      if (!saveState()) {
+        user.photos = prevPhotos;
+        return;
+      }
       renderWorkerPhotosInPanel(user);
       renderPublic();
     }
 
     function createPollFromPanel() {
       if (!currentSlotKey || !state.users[currentSlotKey]) return;
+      touchUserPresence(currentSlotKey);
       const question = document.getElementById("pollQuestionInput").value.trim();
       const rawOpts = document.getElementById("pollOptionsInput").value.trim();
       const options = rawOpts.split(",").map(s => s.trim()).filter(Boolean);
@@ -1837,14 +3354,19 @@
         alert("Ingresá una pregunta y al menos 2 opciones separadas por coma.");
         return;
       }
+      const actorName = state.users[currentSlotKey].name;
+      const nowStamp = getNowStamp();
       state.polls.unshift({
         id: Date.now(),
         question,
         options,
         votes: options.map(() => 0),
-        createdBy: state.users[currentSlotKey].name
+        createdBy: actorName,
+        createdAt: nowStamp,
+        updatedBy: actorName,
+        updatedAt: nowStamp
       });
-      saveState();
+      if (!saveState()) return;
       document.getElementById("pollQuestionInput").value = "";
       document.getElementById("pollOptionsInput").value = "";
       renderPublicPolls();
@@ -1852,9 +3374,33 @@
       alert("Encuesta publicada.");
     }
 
+    function duplicatePoll(pollId) {
+      if (!currentSlotKey || !state.users[currentSlotKey]) return;
+      touchUserPresence(currentSlotKey);
+      const poll = state.polls.find(p => p.id === pollId);
+      if (!poll) return;
+      const actorName = state.users[currentSlotKey].name;
+      const nowStamp = getNowStamp();
+      const idx = state.polls.findIndex(p => p.id === pollId);
+      state.polls.splice(idx + 1, 0, {
+        id: Date.now(),
+        question: `${poll.question} (Copia)`,
+        options: [...poll.options],
+        votes: poll.options.map(() => 0),
+        createdBy: actorName,
+        createdAt: nowStamp,
+        updatedBy: actorName,
+        updatedAt: nowStamp
+      });
+      if (!saveState()) return;
+      renderPublicPolls();
+      renderPanelPollsManager();
+    }
+
     function deletePoll(pollId) {
+      if (currentSlotKey) touchUserPresence(currentSlotKey);
       state.polls = state.polls.filter(p => p.id !== pollId);
-      saveState();
+      if (!saveState()) return;
       renderPublicPolls();
       renderPanelPollsManager();
     }
@@ -1866,29 +3412,68 @@
         box.innerHTML = `<p style="font-size:0.82rem; color:var(--muted);">No hay encuestas creadas.</p>`;
         return;
       }
-      box.innerHTML = state.polls.map(p => `
-        <div class="poll-card" style="padding:10px 12px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-            <strong>${p.question}</strong>
-            <button type="button" class="btn btn-danger btn-sm" onclick="deletePoll(${p.id})">Eliminar</button>
+      box.innerHTML = state.polls.map(p => {
+        const stamp = formatAuditStamp(p.createdBy, p.createdAt, p.updatedBy, p.updatedAt);
+        return `
+          <div class="poll-card" style="padding:10px 12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <strong>${p.question}</strong>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="btn btn-ghost btn-sm" onclick="duplicatePoll(${p.id})">Duplicar</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="deletePoll(${p.id})">Eliminar</button>
+              </div>
+            </div>
+            <div style="font-size:0.8rem; color:var(--muted); margin-top:4px;">
+              ${p.options.map((o, i) => `${o}: ${(p.votes && p.votes[i]) || 0} votos`).join(" · ")}
+            </div>
+            ${stamp ? `<div class="audit-stamp" style="margin-top:2px;">${stamp}</div>` : ""}
           </div>
-          <div style="font-size:0.8rem; color:var(--muted); margin-top:4px;">
-            ${p.options.map((o, i) => `${o}: ${(p.votes && p.votes[i]) || 0} votos`).join(" · ")}
-          </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
+    }
+
+    function syncPersonalSheetLabels() {
+      const isPrizes = activeSheetCategory === "prizes";
+      document.getElementById("tabSheetLoans").classList.toggle("active", !isPrizes);
+      document.getElementById("tabSheetPrizes").classList.toggle("active", isPrizes);
+
+      if (isPrizes) {
+        document.getElementById("personalFormHeading").textContent = "Agregar registro — Planilla Clientes de Premios";
+        document.getElementById("pcProductLabel").textContent = "Campaña / Sorteo *";
+        document.getElementById("pcProduct").placeholder = "Ej. Sorteo Mensual / Adjudicación";
+        document.getElementById("pcBenefitLabel").textContent = "Premio / Beneficio *";
+        document.getElementById("pcBenefit").placeholder = "Ej. Orden de compra / Bonificación";
+        document.getElementById("personalClientSubmitBtn").textContent = "Agregar a Clientes de Premios";
+        document.getElementById("personalListHeading").textContent = "Lista con búsqueda automática — Clientes de Premios";
+      } else {
+        document.getElementById("personalFormHeading").textContent = "Agregar cliente — Planilla de Préstamos";
+        document.getElementById("pcProductLabel").textContent = "Producto / Plan *";
+        document.getElementById("pcProduct").placeholder = "Ej. Préstamo Hogar Ágil / Heladera";
+        document.getElementById("pcBenefitLabel").textContent = "Beneficio adquirido *";
+        document.getElementById("pcBenefit").placeholder = "Ej. Bonificación cuota / Participación campaña";
+        document.getElementById("personalClientSubmitBtn").textContent = "Agregar a Planilla de Préstamos";
+        document.getElementById("personalListHeading").textContent = "Lista con búsqueda automática — Planilla de Préstamos";
+      }
     }
 
     function renderPersonalSheet() {
       const user = state.users[currentSlotKey];
+      if (!user) return;
       const panel = document.getElementById("personalSheetPanel");
       panel.classList.add("active");
 
-      document.getElementById("sheetRoleBadge").textContent = `Panel Individual · ${user.name}`;
+      const finUrl = normalizeFinanceUrl(user.financeUrl, DEFAULT_FINANCE_URL);
+      const porUrl = normalizeFinanceUrl(user.portalUrl, DEFAULT_PORTAL_URL);
+      const th = { ...DEFAULT_THEME, ...(user.theme || {}) };
+
+      document.getElementById("sheetRoleBadge").textContent = `Panel Equipo · ${getDisplayRoleLabel(user.role)}`;
       document.getElementById("sheetGreeting").textContent = `Panel de ${user.name}`;
+      syncPanelLinks(finUrl, porUrl);
+      renderLiveTeamActivityStrip("personalLiveTeamStrip", false);
 
       const isWorker = user.role === "worker";
-      document.getElementById("workerLinkBox").style.display = isWorker ? "flex" : "none";
+      document.getElementById("workerLinkBox").style.display = isWorker ? "inline-flex" : "none";
+      document.getElementById("openMyLinkBtn").style.display = isWorker ? "inline-flex" : "none";
       document.getElementById("workerLinkArea").style.display = isWorker ? "block" : "none";
 
       if (isWorker) {
@@ -1904,39 +3489,68 @@
       document.getElementById("credUsername").value = user.username || "";
       document.getElementById("credPassword").value = "";
       document.getElementById("credWa").value = normalizeWaInput(user.wa);
+      document.getElementById("credFinanceUrl").value = finUrl;
+      document.getElementById("credPortalUrl").value = porUrl;
       document.getElementById("credBio").value = user.bio || "";
+
+      document.getElementById("themeBgColor").value = th.bg;
+      document.getElementById("themePrimaryColor").value = th.primary;
+      document.getElementById("themeSurfaceColor").value = th.surface;
+      document.getElementById("themeTextColor").value = th.text;
+      document.getElementById("themeBgImageUrl").value = th.bgImage || "";
+
       renderWorkerPhotosInPanel(user);
+      renderPageStructureManager();
       renderPanelPollsManager();
+      syncPersonalSheetLabels();
 
       if (!document.getElementById("pcDate").value) {
         document.getElementById("pcDate").value = getTodayISO();
       }
 
-      const mine = state.clients.filter(c => c.ownerSlot === currentSlotKey);
+      const mineInSheet = state.clients.filter(
+        c => c.ownerSlot === currentSlotKey && ((c.sheetCategory === "prizes" ? "prizes" : "loans") === activeSheetCategory)
+      );
+      const mineClosing = computeClosingSummary(mineInSheet);
+      const todayIso = getTodayISO();
+      const dueFollowUps = mineInSheet.filter(c => c.followUp && c.followUp <= todayIso).length;
+
       document.getElementById("sheetStats").innerHTML = `
-        <div class="stat"><div class="num">${mine.length}</div><div class="lbl">Mis clientes</div></div>
-        <div class="stat"><div class="num">${mine.filter(c => c.status === "Aprobado").length}</div><div class="lbl">Aprobados</div></div>
-        <div class="stat"><div class="num">${mine.filter(c => c.status === "Venta").length}</div><div class="lbl">Ventas</div></div>
-        <div class="stat"><div class="num">${mine.filter(c => c.status === "Entregado").length}</div><div class="lbl">Entregados</div></div>
-        <div class="stat"><div class="num">${mine.filter(c => c.status === "En observación").length}</div><div class="lbl">En observación</div></div>
-        <div class="stat"><div class="num">${mine.filter(c => c.status === "Pendiente").length}</div><div class="lbl">Pendientes</div></div>
-        <div class="stat"><div class="num">${mine.filter(c => c.status === "Rechazado").length}</div><div class="lbl">Rechazados</div></div>
+        <div class="stat"><div class="num">${mineInSheet.length}</div><div class="lbl">${activeSheetCategory === "prizes" ? "Premios cargados" : "Mis préstamos"}</div></div>
+        <div class="stat"><div class="num">${mineClosing.closedCount}</div><div class="lbl">Cierres (Venta/Entregado)</div></div>
+        <div class="stat"><div class="num">${mineClosing.formattedAmount}</div><div class="lbl">Monto acumulado</div></div>
+        <div class="stat"><div class="num">${dueFollowUps}</div><div class="lbl">Contactos hoy/vencidos</div></div>
+        <div class="stat"><div class="num">${mineInSheet.filter(c => c.status === "Aprobado").length}</div><div class="lbl">Aprobados</div></div>
+        <div class="stat"><div class="num">${mineInSheet.filter(c => c.status === "Pendiente").length}</div><div class="lbl">Pendientes</div></div>
+        <div class="stat"><div class="num">${mineInSheet.filter(c => c.status === "Rechazado").length}</div><div class="lbl">Rechazados</div></div>
       `;
 
       const query = document.getElementById("personalSearch").value;
-      const filtered = filterClients(mine, query);
-      renderExpandableClientsList("personalExpandableList", filtered, { showOwner: false, showDelete: false });
+      const stFilter = document.getElementById("personalStatusFilter").value;
+      const fuFilter = document.getElementById("personalFollowUpFilter")?.value || "ALL";
+      const filtered = filterClients(mineInSheet, query, stFilter, activeSheetCategory, fuFilter);
+      renderExpandableClientsList("personalExpandableList", filtered, { showOwner: false, showDelete: false, showSheetTag: false });
     }
 
     function saveOwnAccountConfig() {
       const user = state.users[currentSlotKey];
       if (!user) return;
+      touchUserPresence(currentSlotKey);
 
       const newName = document.getElementById("credName").value.trim();
       const newUser = document.getElementById("credUsername").value.trim().toLowerCase();
       const newPass = document.getElementById("credPassword").value;
       const newWa = normalizeWaInput(document.getElementById("credWa").value);
+      const newFinanceUrl = normalizeFinanceUrl(document.getElementById("credFinanceUrl").value, DEFAULT_FINANCE_URL);
+      const newPortalUrl = normalizeFinanceUrl(document.getElementById("credPortalUrl").value, DEFAULT_PORTAL_URL);
       const newBio = document.getElementById("credBio").value.trim();
+
+      const bg = document.getElementById("themeBgColor").value;
+      const primary = document.getElementById("themePrimaryColor").value;
+      const surface = document.getElementById("themeSurfaceColor").value;
+      const text = document.getElementById("themeTextColor").value;
+      const bgUrlInput = document.getElementById("themeBgImageUrl").value.trim();
+      const bgFileInput = document.getElementById("themeBgImageFile");
 
       if (!newUser) {
         alert("Ingresá un nombre de usuario válido.");
@@ -1950,35 +3564,68 @@
         }
       }
 
-      if (newName) user.name = newName;
-      user.username = newUser;
-      if (newPass) user.pass = newPass;
-      user.wa = newWa;
-      user.bio = newBio;
+      const commitConfig = (finalBgImage) => {
+        if (newName) user.name = newName;
+        user.username = newUser;
+        if (newPass) user.pass = newPass;
+        user.wa = newWa;
+        user.financeUrl = newFinanceUrl;
+        user.portalUrl = newPortalUrl;
+        user.bio = newBio;
+        user.theme = { bg, primary, surface, text, bgImage: finalBgImage };
 
-      saveState();
-      renderPublic();
-      renderPanels();
-      alert("Configuración de tu usuario y panel guardada.");
+        if (!saveState()) return;
+        applyThemeForUser(user);
+        renderPublic();
+        renderPanels();
+        alert("Ajustes de usuario, colores y panel guardados.");
+      };
+
+      if (bgFileInput.files && bgFileInput.files[0]) {
+        const file = bgFileInput.files[0];
+        if (file.size > MAX_UPLOAD_BYTES) {
+          alert("La imagen de fondo supera los 6 MB recomendados.");
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          bgFileInput.value = "";
+          commitConfig(reader.result);
+        };
+        reader.readAsDataURL(file);
+      } else {
+        commitConfig(bgUrlInput);
+      }
     }
 
     document.getElementById("personalClientForm").onsubmit = (e) => {
       e.preventDefault();
+      if (!currentSlotKey) return;
+      touchUserPresence(currentSlotKey);
       const newId = Date.now();
+      const actorName = state.users[currentSlotKey]?.name || "Equipo";
+      const nowStamp = getNowStamp();
       state.clients.unshift({
         id: newId,
+        sheetCategory: activeSheetCategory,
         name: document.getElementById("pcName").value.trim(),
         dni: document.getElementById("pcDni").value.trim(),
         phone: normalizeWaInput(document.getElementById("pcPhone").value),
         date: document.getElementById("pcDate").value || getTodayISO(),
         product: document.getElementById("pcProduct").value.trim(),
         benefit: document.getElementById("pcBenefit").value.trim(),
+        amount: document.getElementById("pcAmount").value.trim(),
+        followUp: document.getElementById("pcFollowUp").value || "",
         status: document.getElementById("pcStatus").value || "Pendiente",
         ownerSlot: currentSlotKey,
-        notes: document.getElementById("pcNotes").value.trim()
+        notes: document.getElementById("pcNotes").value.trim(),
+        createdBy: actorName,
+        createdAt: nowStamp,
+        updatedBy: actorName,
+        updatedAt: nowStamp
       });
       expandedClientIds.add(newId);
-      saveState();
+      if (!saveState()) return;
       e.target.reset();
       document.getElementById("pcPhone").value = BASE_WA_PREFIX;
       document.getElementById("pcDate").value = getTodayISO();
@@ -1999,8 +3646,11 @@
       box.innerHTML = SHARED_LEAD_SLOTS.map(slot => {
         const peer = state.users[slot];
         return `
-          <div class="card" style="margin-bottom:12px; padding:14px; background:#fff;">
-            <strong style="color:var(--primary-dark);">${getDisplayRoleLabel(peer.role)} (${peer.name})</strong>
+          <div class="card" style="margin-bottom:12px; padding:14px; background:var(--surface);">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+              <strong style="color:var(--primary);">${getDisplayRoleLabel(peer.role)} (${peer.name})</strong>
+              ${renderPresencePill(peer)}
+            </div>
             <div class="form-grid" style="margin-top:8px; margin-bottom:8px;">
               <div>
                 <label>Nombre</label>
@@ -2018,6 +3668,14 @@
                 <label>WhatsApp (+549370...)</label>
                 <input type="text" id="peerWa_${slot}" value="${normalizeWaInput(peer.wa)}" placeholder="+549370" />
               </div>
+              <div>
+                <label>Enlace 1 (URL)</label>
+                <input type="url" id="peerFin_${slot}" value="${normalizeFinanceUrl(peer.financeUrl, DEFAULT_FINANCE_URL)}" placeholder="https://..." />
+              </div>
+              <div>
+                <label>Enlace 2 (URL)</label>
+                <input type="url" id="peerPor_${slot}" value="${normalizeFinanceUrl(peer.portalUrl, DEFAULT_PORTAL_URL)}" placeholder="https://..." />
+              </div>
             </div>
             <button type="button" class="btn btn-dark btn-sm" onclick="saveSharedLeadPeer('${slot}')">Guardar ${getDisplayRoleLabel(peer.role)}</button>
           </div>
@@ -2029,11 +3687,14 @@
       const actor = state.users[currentSlotKey];
       if (!actor || !isSharedLeadPeer(actor.role)) return;
       if (!SHARED_LEAD_SLOTS.includes(slot)) return;
+      touchUserPresence(currentSlotKey);
 
       const newName = document.getElementById(`peerName_${slot}`).value.trim();
       const newUser = document.getElementById(`peerUser_${slot}`).value.trim().toLowerCase();
       const newPass = document.getElementById(`peerPass_${slot}`).value;
       const newWa = normalizeWaInput(document.getElementById(`peerWa_${slot}`).value);
+      const newFin = normalizeFinanceUrl(document.getElementById(`peerFin_${slot}`).value, DEFAULT_FINANCE_URL);
+      const newPor = normalizeFinanceUrl(document.getElementById(`peerPor_${slot}`).value, DEFAULT_PORTAL_URL);
 
       if (!newUser) {
         alert("Ingresá un usuario válido.");
@@ -2051,8 +3712,10 @@
       state.users[slot].username = newUser;
       if (newPass) state.users[slot].pass = newPass;
       state.users[slot].wa = newWa;
+      state.users[slot].financeUrl = newFin;
+      state.users[slot].portalUrl = newPor;
 
-      saveState();
+      if (!saveState()) return;
       renderPublic();
       renderPanels();
       alert("Datos compartidos actualizados.");
@@ -2065,9 +3728,12 @@
       listEl.innerHTML = workerEntries.map(([slot, emp], idx) => {
         const isActive = emp.active !== false;
         return `
-          <div class="card" style="margin-bottom:12px; padding:14px; background:#fff;">
+          <div class="card" style="margin-bottom:12px; padding:14px; background:var(--surface);">
             <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
-              <strong style="color:var(--primary-dark);">Trabajador ${idx + 1} (${emp.name})</strong>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <strong style="color:var(--primary);">Trabajador ${idx + 1} (${emp.name})</strong>
+                ${renderPresencePill(emp)}
+              </div>
               <span class="status-badge ${isActive ? "st-aprobado" : "st-rechazado"}">${isActive ? "Activo" : "Dado de baja"}</span>
             </div>
             <div class="form-grid" style="margin-bottom:8px;">
@@ -2087,10 +3753,18 @@
                 <label>WhatsApp (+549370...)</label>
                 <input type="text" id="opsEmpWa_${slot}" value="${normalizeWaInput(emp.wa)}" placeholder="+549370" />
               </div>
+              <div>
+                <label>Enlace 1 (URL)</label>
+                <input type="url" id="opsEmpFin_${slot}" value="${normalizeFinanceUrl(emp.financeUrl, DEFAULT_FINANCE_URL)}" placeholder="https://..." />
+              </div>
+              <div>
+                <label>Enlace 2 (URL)</label>
+                <input type="url" id="opsEmpPor_${slot}" value="${normalizeFinanceUrl(emp.portalUrl, DEFAULT_PORTAL_URL)}" placeholder="https://..." />
+              </div>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button type="button" class="btn btn-dark btn-sm" onclick="saveWorkerByOps('${slot}')">Guardar trabajador ${idx + 1}</button>
-              <button type="button" class="btn ${isActive ? "btn-danger" : "btn-ghost"} btn-sm" onclick="toggleWorkerActive('${slot}')">
+              <button type="button" class="btn ${isActive ? "btn-danger" : "btn-ghost"} btn-sm" onclick="toggleAccountActive('${slot}')">
                 ${isActive ? "Dar de baja cuenta" : "Reactivar cuenta"}
               </button>
             </div>
@@ -2103,11 +3777,14 @@
       const actor = state.users[currentSlotKey];
       if (!actor || !hasFullOpsAccess(actor.role)) return;
       if (slot === "ricky" || state.users[slot]?.role !== "worker") return;
+      touchUserPresence(currentSlotKey);
 
       const newName = document.getElementById(`opsEmpName_${slot}`).value.trim();
       const newUser = document.getElementById(`opsEmpUser_${slot}`).value.trim().toLowerCase();
       const newPass = document.getElementById(`opsEmpPass_${slot}`).value;
       const newWa = normalizeWaInput(document.getElementById(`opsEmpWa_${slot}`).value);
+      const newFin = normalizeFinanceUrl(document.getElementById(`opsEmpFin_${slot}`).value, DEFAULT_FINANCE_URL);
+      const newPor = normalizeFinanceUrl(document.getElementById(`opsEmpPor_${slot}`).value, DEFAULT_PORTAL_URL);
 
       if (!newUser) {
         alert("El trabajador necesita un usuario válido.");
@@ -2125,8 +3802,10 @@
       state.users[slot].username = newUser;
       if (newPass) state.users[slot].pass = newPass;
       state.users[slot].wa = newWa;
+      state.users[slot].financeUrl = newFin;
+      state.users[slot].portalUrl = newPor;
 
-      saveState();
+      if (!saveState()) return;
       renderPublic();
       renderPanels();
       alert("Datos del trabajador guardados.");
@@ -2135,10 +3814,11 @@
     function saveMainPageFromOps() {
       const actor = state.users[currentSlotKey];
       if (!actor || !hasFullOpsAccess(actor.role)) return;
+      touchUserPresence(currentSlotKey);
       state.generalWa = normalizeWaInput(document.getElementById("opsMainPageWa").value);
       state.heroTitle = document.getElementById("opsHeroTitle").value.trim() || DEFAULT_STATE.heroTitle;
       state.heroSubtitle = document.getElementById("opsHeroSubtitle").value.trim() || DEFAULT_STATE.heroSubtitle;
-      saveState();
+      if (!saveState()) return;
       renderPublic();
       alert("Número y textos guardados en la página principal.");
     }
@@ -2146,27 +3826,20 @@
     function publishFlyerFromOps() {
       const actor = state.users[currentSlotKey];
       if (!actor || !hasFullOpsAccess(actor.role)) return;
-      const fileInput = document.getElementById("opsFlyerFile");
-      const caption = document.getElementById("opsFlyerCaption").value.trim() || "Flyer Tecno Hogar";
-      const file = fileInput.files && fileInput.files[0];
-      if (!file) {
-        alert("Seleccioná una foto o flyer primero.");
-        return;
-      }
-      const reader = new FileReader();
-      reader.onload = () => {
-        state.flyers.unshift({
+      touchUserPresence(currentSlotKey);
+      readSelectedPanelMedia("opsFlyerFile", "opsVideoUrl", "opsFlyerCaption", "opsFlyerText", (mediaObj) => {
+        const prevFlyers = [...state.flyers];
+        state.flyers = [{
           id: Date.now(),
-          imageData: reader.result,
-          caption
-        });
-        saveState();
-        fileInput.value = "";
-        document.getElementById("opsFlyerCaption").value = "";
+          ...mediaObj
+        }, ...prevFlyers];
+        if (!saveState()) {
+          state.flyers = prevFlyers;
+          return;
+        }
         renderPublic();
-        alert("Foto / flyer publicado en la página principal.");
-      };
-      reader.readAsDataURL(file);
+        alert(mediaObj.mediaType === "video" ? "Video publicado en la página principal." : "Foto / flyer publicado en la página principal.");
+      });
     }
 
     function renderManagerPanel() {
@@ -2176,6 +3849,7 @@
       const panel = document.getElementById("managerPanel");
       panel.classList.add("active");
       document.getElementById("opsPanelRoleBadge").textContent = `Acceso Compartido (${getDisplayRoleLabel(user.role)})`;
+      renderLiveTeamActivityStrip("managerLiveEmployeesStrip", false);
 
       document.getElementById("opsMainPageWa").value = normalizeWaInput(state.generalWa);
       document.getElementById("opsHeroTitle").value = state.heroTitle || DEFAULT_STATE.heroTitle;
@@ -2185,59 +3859,143 @@
       document.getElementById("mgrBenefitStatus").value = state.benefit.status;
       document.getElementById("mgrBenefitDesc").value = state.benefit.desc;
 
+      const teamClosing = computeClosingSummary(state.clients);
+      const loansCount = state.clients.filter(c => (c.sheetCategory || "loans") === "loans").length;
+      const prizesCount = state.clients.filter(c => c.sheetCategory === "prizes").length;
       document.getElementById("managerStats").innerHTML = `
-        <div class="stat"><div class="num">${state.clients.length}</div><div class="lbl">Total clientes</div></div>
+        <div class="stat"><div class="num">${loansCount}</div><div class="lbl">Planilla Préstamos</div></div>
+        <div class="stat"><div class="num">${prizesCount}</div><div class="lbl">Clientes de Premios</div></div>
+        <div class="stat"><div class="num">${teamClosing.closedCount}</div><div class="lbl">Cierres (Venta/Entregado)</div></div>
+        <div class="stat"><div class="num">${teamClosing.formattedAmount}</div><div class="lbl">Monto acumulado</div></div>
         <div class="stat"><div class="num">${state.clients.filter(c => c.status === "Aprobado").length}</div><div class="lbl">Aprobados</div></div>
-        <div class="stat"><div class="num">${state.clients.filter(c => c.status === "Venta").length}</div><div class="lbl">Ventas</div></div>
-        <div class="stat"><div class="num">${state.clients.filter(c => c.status === "Entregado").length}</div><div class="lbl">Entregados</div></div>
-        <div class="stat"><div class="num">${state.clients.filter(c => c.status === "En observación").length}</div><div class="lbl">En observación</div></div>
         <div class="stat"><div class="num">${state.clients.filter(c => c.status === "Pendiente").length}</div><div class="lbl">Pendientes</div></div>
-        <div class="stat"><div class="num">${state.clients.filter(c => c.status === "Rechazado").length}</div><div class="lbl">Rechazados</div></div>
       `;
 
       renderSharedLeadPeersEditor();
       renderOpsWorkersEditor();
 
       const query = document.getElementById("managerSearch").value;
-      const filtered = filterClients(state.clients, query);
-      renderExpandableClientsList("managerExpandableList", filtered, { showOwner: true, showDelete: false });
+      const stFilter = document.getElementById("managerStatusFilter").value;
+      const sheetCat = document.getElementById("managerSheetFilter").value;
+      const filtered = filterClients(state.clients, query, stFilter, sheetCat);
+      renderExpandableClientsList("managerExpandableList", filtered, { showOwner: true, showDelete: false, showSheetTag: true });
     }
 
     function saveBenefitFromManager() {
       const actor = state.users[currentSlotKey];
       if (!actor || !hasFullOpsAccess(actor.role)) return;
+      touchUserPresence(currentSlotKey);
       state.benefit.title = document.getElementById("mgrBenefitTitle").value.trim();
       state.benefit.status = document.getElementById("mgrBenefitStatus").value;
       state.benefit.desc = document.getElementById("mgrBenefitDesc").value.trim();
-      saveState();
+      if (!saveState()) return;
       renderPublic();
       alert("Campaña de beneficios actualizada.");
+    }
+
+    function renderRootLivePanels() {
+      const grid = document.getElementById("rootLivePanelsGrid");
+      if (!grid || state.users[currentSlotKey]?.role !== "admin_total") return;
+
+      const entries = Object.entries(state.users).filter(([slot, u]) => slot !== "ricky" && u.role !== "admin_total");
+      grid.innerHTML = entries.map(([slot, u]) => {
+        const isActive = u.active !== false;
+        const online = isUserOnline(u);
+        const clientCount = state.clients.filter(c => c.ownerSlot === slot).length;
+        const finUrl = normalizeFinanceUrl(u.financeUrl, DEFAULT_FINANCE_URL);
+        const porUrl = normalizeFinanceUrl(u.portalUrl, DEFAULT_PORTAL_URL);
+        const photoSrc = getUserPhotoPreview(u);
+        return `
+          <div class="live-panel-card" style="border-color:${online ? "#86efac" : "#e2e8f0"};">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <img class="rank-photo-thumb" src="${photoSrc}" alt="${u.name}" />
+                  <strong style="color:var(--primary);">${u.name}</strong>
+                </div>
+                <span class="status-badge ${isActive ? "st-aprobado" : "st-rechazado"}">${isActive ? "Activo" : "Baja"}</span>
+              </div>
+              <div style="margin-bottom:6px;">${renderPresencePill(u)}</div>
+              <div style="font-size:0.78rem; color:var(--muted); margin-bottom:6px;">
+                ${getDisplayRoleLabel(u.role)} · @${u.username || slot} · ${normalizeWaInput(u.wa)}
+              </div>
+              <div style="font-size:0.82rem;">Registros cargados: <strong>${clientCount}</strong></div>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <a href="${finUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Enlace 1</a>
+              <a href="${porUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Enlace 2</a>
+              ${u.role === "worker" ? `<button type="button" class="btn btn-primary btn-sm" onclick="selectWorkerPeerAndChat('${slot}')">Chat Privado</button>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderRootWorkerQuickList() {
+      const listEl = document.getElementById("rootWorkerQuickList");
+      const selEl = document.getElementById("rootDirectWorkerSelect");
+      if (!listEl || !selEl || state.users[currentSlotKey]?.role !== "admin_total") return;
+
+      const workers = Object.entries(state.users).filter(([slot, u]) => slot !== "ricky" && u.role === "worker");
+      const activeTarget = selectedWorkerPeerSlot && workers.some(([s]) => s === selectedWorkerPeerSlot)
+        ? selectedWorkerPeerSlot
+        : (workers[0]?.[0] || "");
+
+      listEl.innerHTML = workers.map(([slot, u]) => {
+        const isSel = slot === activeTarget;
+        return `
+          <button type="button" class="worker-picker-btn ${isSel ? "selected" : ""}" onclick="selectWorkerPeerAndChat('${slot}')">
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span class="live-dot ${isUserOnline(u) ? "online" : "offline"}"></span>
+              <strong>${u.name}</strong>
+            </div>
+            <span style="font-size:0.76rem; color:var(--muted);">@${u.username || slot} · ${normalizeWaInput(u.wa)}</span>
+          </button>
+        `;
+      }).join("");
+
+      selEl.innerHTML = workers.map(([slot, u]) => `
+        <option value="${slot}" ${slot === activeTarget ? "selected" : ""}>${u.name} (${normalizeWaInput(u.wa)})</option>
+      `).join("");
     }
 
     function renderRootAllWorkerChats() {
       const box = document.getElementById("rootAllWorkerChatsBox");
       if (!box || state.users[currentSlotKey]?.role !== "admin_total") return;
 
-      const workerEntries = Object.entries(state.users).filter(([slot, u]) => slot !== "ricky" && u.role === "worker");
-      box.innerHTML = workerEntries.map(([slot, w], idx) => {
-        const msgs = state.workerPrivateChats[slot] || [];
-        return `
-          <div class="card" style="margin-bottom:12px; padding:14px; background:#fff;">
-            <strong style="color:var(--primary-dark);">Chat privado de ${w.name} (Trabajador ${idx + 1})</strong>
+      const allChatEntries = Object.entries(state.workerPrivateChats || {});
+      const renderedItems = [];
+
+      allChatEntries.forEach(([key, msgs]) => {
+        if (!Array.isArray(msgs) || !msgs.length) return;
+        let titleLabel = key;
+        if (key.includes("__")) {
+          const [a, b] = key.split("__");
+          const ua = state.users[a];
+          const ub = state.users[b];
+          titleLabel = `Chat privado: ${ua ? `${ua.name} (${normalizeWaInput(ua.wa)})` : a} ↔ ${ub ? `${ub.name} (${normalizeWaInput(ub.wa)})` : b}`;
+        } else if (state.users[key]) {
+          const u = state.users[key];
+          titleLabel = `Chat privado de ${u.name} (${normalizeWaInput(u.wa)})`;
+        }
+        renderedItems.push(`
+          <div class="card" style="margin-bottom:12px; padding:14px; background:var(--surface);">
+            <strong style="color:var(--primary);">${titleLabel}</strong>
             <div style="margin-top:8px; display:flex; flex-direction:column; gap:6px;">
-              ${msgs.length
-                ? msgs.map(m => `
-                    <div class="chat-msg">
-                      <div class="chat-meta"><span>${m.sender}</span><span>${m.time}</span></div>
-                      <div>${m.text}</div>
-                    </div>
-                  `).join("")
-                : `<div style="font-size:0.82rem; color:var(--muted);">Sin mensajes privados todavía.</div>`
-              }
+              ${msgs.map(m => `
+                <div class="chat-msg">
+                  <div class="chat-meta"><span>${m.sender} ${m.senderWa ? `(${m.senderWa})` : ""}</span><span>${m.time}</span></div>
+                  <div>${m.text}</div>
+                </div>
+              `).join("")}
             </div>
           </div>
-        `;
-      }).join("");
+        `);
+      });
+
+      box.innerHTML = renderedItems.length
+        ? renderedItems.join("")
+        : `<div class="card" style="padding:14px; font-size:0.84rem; color:var(--muted);">Todavía no hay mensajes en los chats privados.</div>`;
     }
 
     function renderRootPanel() {
@@ -2246,17 +4004,22 @@
       panel.classList.add("active");
 
       const workerEntries = Object.entries(state.users).filter(([slot, u]) => slot !== "ricky" && u.role === "worker");
-      const activeWorkersCount = workerEntries.filter(([, u]) => u.active !== false).length;
+      const onlineWorkersCount = workerEntries.filter(([, u]) => isUserOnline(u)).length;
+      const rootClosing = computeClosingSummary(state.clients);
+      const loansCount = state.clients.filter(c => (c.sheetCategory || "loans") === "loans").length;
+      const prizesCount = state.clients.filter(c => c.sheetCategory === "prizes").length;
 
       document.getElementById("rootStats").innerHTML = `
-        <div class="stat"><div class="num">${state.clients.length}</div><div class="lbl">Total clientes</div></div>
-        <div class="stat"><div class="num">${activeWorkersCount}/${workerEntries.length}</div><div class="lbl">Trabajadores activos</div></div>
+        <div class="stat"><div class="num">${loansCount}</div><div class="lbl">Planilla Préstamos</div></div>
+        <div class="stat"><div class="num">${prizesCount}</div><div class="lbl">Clientes de Premios</div></div>
+        <div class="stat"><div class="num">${onlineWorkersCount}/${workerEntries.length}</div><div class="lbl">Empleados en línea</div></div>
+        <div class="stat"><div class="num">${rootClosing.closedCount}</div><div class="lbl">Cierres (Venta/Entregado)</div></div>
+        <div class="stat"><div class="num">${rootClosing.formattedAmount}</div><div class="lbl">Monto acumulado</div></div>
         <div class="stat"><div class="num">${state.clients.filter(c => c.status === "Aprobado").length}</div><div class="lbl">Aprobados</div></div>
-        <div class="stat"><div class="num">${state.clients.filter(c => c.status === "Venta").length}</div><div class="lbl">Ventas</div></div>
-        <div class="stat"><div class="num">${state.clients.filter(c => c.status === "Entregado").length}</div><div class="lbl">Entregados</div></div>
-        <div class="stat"><div class="num">${state.clients.filter(c => c.status === "En observación").length}</div><div class="lbl">En observación</div></div>
       `;
 
+      renderRootLivePanels();
+      renderRootWorkerQuickList();
       renderRootAllWorkerChats();
 
       document.getElementById("rootWa_v1").value = normalizeWaInput(state.users.v1?.wa);
@@ -2267,38 +4030,42 @@
       const managedEntries = Object.entries(state.users).filter(([slot, u]) => slot !== "ricky" && u.role !== "admin_total");
       document.getElementById("rootUsersTableBody").innerHTML = managedEntries.map(([slot, u], idx) => {
         const isActive = u.active !== false;
-        const canToggle = u.role === "worker";
+        const finUrl = normalizeFinanceUrl(u.financeUrl, DEFAULT_FINANCE_URL);
+        const porUrl = normalizeFinanceUrl(u.portalUrl, DEFAULT_PORTAL_URL);
         return `
           <tr>
             <td><strong>${idx + 1}</strong></td>
+            <td>${renderPresencePill(u)}</td>
             <td>${getDisplayRoleLabel(u.role)}</td>
             <td>${u.name}</td>
             <td>${u.username}</td>
             <td>${u.pass}</td>
             <td>${normalizeWaInput(u.wa)}</td>
+            <td><a href="${finUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Abrir 1</a></td>
+            <td><a href="${porUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Abrir 2</a></td>
             <td><span class="status-badge ${isActive ? "st-aprobado" : "st-rechazado"}">${isActive ? "Activo" : "Baja"}</span></td>
             <td>
-              ${canToggle
-                ? `<button type="button" class="btn ${isActive ? "btn-danger" : "btn-ghost"} btn-sm" onclick="toggleWorkerActive('${slot}')">${isActive ? "Dar de baja" : "Activar"}</button>`
-                : `<span>-</span>`
-              }
+              <button type="button" class="btn ${isActive ? "btn-danger" : "btn-ghost"} btn-sm" onclick="toggleAccountActive('${slot}')">${isActive ? "Dar de baja" : "Activar"}</button>
             </td>
           </tr>
         `;
       }).join("");
 
       const query = document.getElementById("rootSearch").value;
-      const filtered = filterClients(state.clients, query);
-      renderExpandableClientsList("rootExpandableList", filtered, { showOwner: true, showDelete: true });
+      const stFilter = document.getElementById("rootStatusFilter").value;
+      const sheetCat = document.getElementById("rootSheetFilter").value;
+      const filtered = filterClients(state.clients, query, stFilter, sheetCat);
+      renderExpandableClientsList("rootExpandableList", filtered, { showOwner: true, showDelete: true, showSheetTag: true });
     }
 
     function saveNumbersFromRoot() {
       if (state.users[currentSlotKey]?.role !== "admin_total") return;
+      touchUserPresence(currentSlotKey);
       if (state.users.v1) state.users.v1.wa = normalizeWaInput(document.getElementById("rootWa_v1").value);
       if (state.users.v2) state.users.v2.wa = normalizeWaInput(document.getElementById("rootWa_v2").value);
       if (state.users.v3) state.users.v3.wa = normalizeWaInput(document.getElementById("rootWa_v3").value);
       if (state.users.v4) state.users.v4.wa = normalizeWaInput(document.getElementById("rootWa_v4").value);
-      saveState();
+      if (!saveState()) return;
       renderPublic();
       renderRootPanel();
       alert("Números de los trabajadores guardados.");
@@ -2308,25 +4075,51 @@
       const actor = state.users[currentSlotKey];
       if (!actor) return;
       if (!CLIENT_STATUSES.includes(newStatus)) return;
+      touchUserPresence(currentSlotKey);
       const item = state.clients.find(c => c.id === id);
       if (!item) return;
       if (!hasFullOpsAccess(actor.role) && item.ownerSlot !== currentSlotKey) return;
       item.status = newStatus;
-      saveState();
+      item.updatedBy = actor.name;
+      item.updatedAt = getNowStamp();
+      if (!saveState()) return;
       renderPanels();
     }
 
     function deleteClient(id) {
       if (state.users[currentSlotKey]?.role !== "admin_total") return;
+      touchUserPresence(currentSlotKey);
       if (!confirm("¿Eliminar este registro de la base?")) return;
       state.clients = state.clients.filter(c => c.id !== id);
       expandedClientIds.delete(id);
-      saveState();
+      if (!saveState()) return;
       renderPanels();
     }
 
+    setInterval(() => {
+      if (currentSlotKey && state.users[currentSlotKey]) {
+        touchUserPresence(currentSlotKey);
+        renderTeamRanksStrip();
+        if (state.users[currentSlotKey].role === "worker") {
+          renderLiveTeamActivityStrip("personalLiveTeamStrip", false);
+        } else if (isSharedLeadPeer(state.users[currentSlotKey].role)) {
+          renderLiveTeamActivityStrip("personalLiveTeamStrip", false);
+          renderLiveTeamActivityStrip("managerLiveEmployeesStrip", false);
+        } else if (state.users[currentSlotKey].role === "admin_total") {
+          renderLiveTeamActivityStrip("personalLiveTeamStrip", false);
+          renderRootLivePanels();
+        }
+      }
+    }, 30000);
+
+    saveState();
+    initEmbeddedLinksInPanels();
     renderPublic();
-    if (new URLSearchParams(window.location.search).get("acceso") === "equipo") {
+
+    const savedSessionSlot = localStorage.getItem(SESSION_KEY);
+    if (savedSessionSlot && state.users[savedSessionSlot] && state.users[savedSessionSlot].active !== false) {
+      activateSessionForSlot(savedSessionSlot);
+    } else if (new URLSearchParams(window.location.search).get("acceso") === "equipo") {
       openLoginModal();
     }
   </script>
